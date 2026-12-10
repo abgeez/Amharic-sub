@@ -13,8 +13,6 @@ import {
   Check,
   ShieldAlert,
   ExternalLink,
-  HelpCircle,
-  Terminal,
 } from 'lucide-react';
 import {
   DOWNLOAD_URL,
@@ -24,10 +22,13 @@ import {
   CONTENT,
 } from './config/waitlistConfig';
 import { PrivacyPolicyModal } from './components/PrivacyPolicyModal';
+import { TermsModal } from './components/TermsModal';
+import { CookieBanner } from './components/CookieBanner';
 
 export default function App() {
   const [lang, setLang] = useState<'am' | 'en'>('am');
   const [isPrivacyOpen, setIsPrivacyOpen] = useState(false);
+  const [isTermsOpen, setIsTermsOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [copiedLink, setCopiedLink] = useState(false);
   const [activeGalleryIndex, setActiveGalleryIndex] = useState(0);
@@ -35,9 +36,7 @@ export default function App() {
 
   const t = CONTENT[lang];
 
-  const handleDownloadClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    // Standard download link behavior starts download immediately.
-    // Show toast for 6 seconds as requested.
+  const handleDownloadClick = (_e: React.MouseEvent<HTMLAnchorElement>) => {
     const msg =
       lang === 'am'
         ? 'ማውረድ ጀምሯል ✓ ፋይሉን ይክፈቱ። Windows "protected your PC" ካለ › More info › Run anyway'
@@ -83,7 +82,7 @@ export default function App() {
           <a href="#" className="flex items-center gap-3 group">
             <img
               src={ASSET_URLS.logo}
-              alt="Amharic Subs Logo"
+              alt="Amharic Subs Brand Logo"
               className="w-8 h-8 rounded-lg object-contain bg-[#17181b] p-0.5 border border-[#2a2c31]"
             />
             <span className="text-base sm:text-lg font-bold tracking-tight font-display text-[#f2f3f5] group-hover:text-[#0a84ff] transition-colors">
@@ -133,7 +132,6 @@ export default function App() {
       <main className="flex-1">
         {/* HERO */}
         <section className="relative pt-12 pb-20 sm:pt-20 sm:pb-28 px-6 overflow-hidden">
-          {/* Subtle background glow */}
           <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-[#0a84ff]/10 blur-[120px] rounded-full pointer-events-none" />
 
           <div className="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center relative z-10">
@@ -184,7 +182,10 @@ export default function App() {
               {/* Subtext under buttons */}
               <div className="space-y-2 pt-1">
                 <p className="text-xs text-[#9aa0a9]">
-                  {t.hero.subText} <span className="text-[#f2f3f5] font-mono">({t.hero.fileDetails})</span>
+                  {t.hero.subText}{' '}
+                  <span className="text-[#f2f3f5] font-mono">
+                    ({t.hero.fileDetails})
+                  </span>
                 </p>
 
                 {/* Mobile helper warning & copy link */}
@@ -196,8 +197,14 @@ export default function App() {
                     onClick={handleCopyLink}
                     className="px-3 py-1.5 rounded-lg bg-[#2a2c31] hover:bg-[#0a84ff]/20 text-xs font-medium text-[#f2f3f5] inline-flex items-center gap-1.5 transition-colors cursor-pointer shrink-0"
                   >
-                    {copiedLink ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-                    <span>{copiedLink ? t.hero.linkCopied : t.hero.copyLinkBtn}</span>
+                    {copiedLink ? (
+                      <Check className="w-3.5 h-3.5 text-emerald-400" />
+                    ) : (
+                      <Copy className="w-3.5 h-3.5" />
+                    )}
+                    <span>
+                      {copiedLink ? t.hero.linkCopied : t.hero.copyLinkBtn}
+                    </span>
                   </button>
                 </div>
               </div>
@@ -206,11 +213,9 @@ export default function App() {
             {/* Right Column: Real Screenshot Inside Dark Window with Soft Blue Glow */}
             <div className="lg:col-span-5 flex justify-center">
               <div className="relative w-full max-w-[400px]">
-                {/* Soft blue glow background */}
                 <div className="absolute inset-0 bg-[#0a84ff]/25 blur-[40px] rounded-3xl pointer-events-none" />
 
                 <div className="relative rounded-2xl bg-[#17181b] border border-[#2a2c31] p-3 shadow-2xl">
-                  {/* Window title bar */}
                   <div className="px-3 py-2 flex items-center justify-between border-b border-[#2a2c31] mb-2 text-xs font-medium text-[#9aa0a9]">
                     <div className="flex items-center gap-1.5">
                       <span className="w-2.5 h-2.5 rounded-full bg-[#2a2c31]" />
@@ -221,11 +226,10 @@ export default function App() {
                     <span className="text-[#0a84ff]">v1.0</span>
                   </div>
 
-                  {/* Real screenshot */}
                   <div className="rounded-xl overflow-hidden bg-[#0f1012] border border-[#2a2c31] flex items-center justify-center">
                     <img
                       src={ASSET_URLS.panelSubtitles}
-                      alt="Amharic Subs Premiere Pro Panel Screenshot"
+                      alt="Amharic Subs Premiere Pro Extension Panel Interface"
                       className="w-full max-h-[520px] object-contain block"
                     />
                   </div>
@@ -236,7 +240,10 @@ export default function App() {
         </section>
 
         {/* FEATURES (6 cards) */}
-        <section id="features" className="py-20 px-6 border-t border-[#2a2c31] bg-[#0f1012]">
+        <section
+          id="features"
+          className="py-20 px-6 border-t border-[#2a2c31] bg-[#0f1012]"
+        >
           <div className="max-w-[1200px] mx-auto space-y-12">
             <div className="text-center max-w-2xl mx-auto space-y-3">
               <h2 className="text-2xl sm:text-3xl font-bold font-display text-[#f2f3f5]">
@@ -280,7 +287,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* HOW IT WORKS (3 numbered steps in a row) */}
+        {/* HOW IT WORKS */}
         <section className="py-20 px-6 border-t border-[#2a2c31] bg-[#17181b]/40">
           <div className="max-w-[1200px] mx-auto space-y-12">
             <div className="text-center max-w-2xl mx-auto space-y-3">
@@ -327,7 +334,6 @@ export default function App() {
               </p>
             </div>
 
-            {/* Active Display */}
             <div className="flex flex-col items-center space-y-6">
               <div className="w-full max-w-[360px] rounded-2xl bg-[#17181b] border border-[#2a2c31] p-3 shadow-2xl">
                 <div className="rounded-xl overflow-hidden bg-[#0f1012] border border-[#2a2c31] flex items-center justify-center">
@@ -342,7 +348,6 @@ export default function App() {
                 {screenshots[activeGalleryIndex].caption}
               </p>
 
-              {/* Selector Tabs */}
               <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
                 {screenshots.map((s, idx) => (
                   <button
@@ -363,7 +368,10 @@ export default function App() {
         </section>
 
         {/* PRICING */}
-        <section id="pricing" className="py-20 px-6 border-t border-[#2a2c31] bg-[#17181b]/40">
+        <section
+          id="pricing"
+          className="py-20 px-6 border-t border-[#2a2c31] bg-[#17181b]/40"
+        >
           <div className="max-w-[700px] mx-auto space-y-12">
             <div className="text-center max-w-xl mx-auto space-y-3">
               <h2 className="text-2xl sm:text-3xl font-bold font-display text-[#f2f3f5]">
@@ -372,7 +380,6 @@ export default function App() {
             </div>
 
             <div className="p-8 sm:p-10 rounded-3xl bg-[#17181b] border border-[#2a2c31] relative overflow-hidden space-y-8 shadow-2xl">
-              {/* Badge */}
               <div className="absolute top-6 right-6 px-3 py-1 rounded-full bg-[#0a84ff]/10 border border-[#0a84ff]/30 text-xs font-semibold text-[#0a84ff]">
                 {t.pricing.badge}
               </div>
@@ -388,7 +395,10 @@ export default function App() {
 
               <div className="space-y-3 pt-2 border-t border-[#2a2c31]">
                 {t.pricing.features.map((feat, idx) => (
-                  <div key={idx} className="flex items-center gap-3 text-xs sm:text-sm text-[#f2f3f5]">
+                  <div
+                    key={idx}
+                    className="flex items-center gap-3 text-xs sm:text-sm text-[#f2f3f5]"
+                  >
                     <div className="w-5 h-5 rounded-full bg-[#0a84ff]/20 text-[#0a84ff] flex items-center justify-center shrink-0">
                       <Check className="w-3.5 h-3.5" />
                     </div>
@@ -430,7 +440,10 @@ export default function App() {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {t.howToPay.steps.map((st, idx) => (
-                <div key={idx} className="p-6 rounded-2xl bg-[#17181b] border border-[#2a2c31] space-y-4">
+                <div
+                  key={idx}
+                  className="p-6 rounded-2xl bg-[#17181b] border border-[#2a2c31] space-y-4"
+                >
                   <div className="w-8 h-8 rounded-lg bg-[#0a84ff]/10 text-[#0a84ff] font-bold font-mono flex items-center justify-center">
                     {st.num}
                   </div>
@@ -446,7 +459,6 @@ export default function App() {
               ))}
             </div>
 
-            {/* Payment Example Screenshots Side by Side */}
             <div className="pt-6 grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-[800px] mx-auto">
               <div className="p-4 rounded-2xl bg-[#17181b] border border-[#2a2c31] space-y-3 text-center">
                 <span className="text-xs font-semibold text-[#0a84ff]">
@@ -455,7 +467,7 @@ export default function App() {
                 <div className="rounded-xl overflow-hidden bg-[#0f1012] border border-[#2a2c31] flex items-center justify-center p-2">
                   <img
                     src={ASSET_URLS.payTelebirr}
-                    alt="Telebirr Payment Example"
+                    alt="Telebirr Payment Receipt Example Screenshot"
                     className="w-full max-h-[320px] object-contain block"
                   />
                 </div>
@@ -468,7 +480,7 @@ export default function App() {
                 <div className="rounded-xl overflow-hidden bg-[#0f1012] border border-[#2a2c31] flex items-center justify-center p-2">
                   <img
                     src={ASSET_URLS.payCbe}
-                    alt="CBE Bank Payment Example"
+                    alt="Commercial Bank of Ethiopia Payment Example Screenshot"
                     className="w-full max-h-[320px] object-contain block"
                   />
                 </div>
@@ -490,7 +502,9 @@ export default function App() {
                     {t.installHelp.title}
                   </h3>
                   <p className="text-xs sm:text-sm text-[#9aa0a9] leading-relaxed">
-                    <span className="text-[#f2f3f5] font-medium">{t.installHelp.tipTitle}</span>{' '}
+                    <span className="text-[#f2f3f5] font-medium">
+                      {t.installHelp.tipTitle}
+                    </span>{' '}
                     {t.installHelp.tipDesc}
                   </p>
                 </div>
@@ -513,8 +527,11 @@ export default function App() {
           </div>
         </section>
 
-        {/* FAQ (Accordion) */}
-        <section id="faq" className="py-20 px-6 border-t border-[#2a2c31] bg-[#0f1012]">
+        {/* FAQ */}
+        <section
+          id="faq"
+          className="py-20 px-6 border-t border-[#2a2c31] bg-[#0f1012]"
+        >
           <div className="max-w-[800px] mx-auto space-y-10">
             <div className="text-center max-w-xl mx-auto space-y-3">
               <h2 className="text-2xl sm:text-3xl font-bold font-display text-[#f2f3f5]">
@@ -613,16 +630,28 @@ export default function App() {
             >
               {t.footer.privacy}
             </button>
+            <button
+              onClick={() => setIsTermsOpen(true)}
+              className="hover:text-[#f2f3f5] underline underline-offset-4 transition-colors cursor-pointer"
+            >
+              {lang === 'am' ? 'የአገልግሎት ውሎች' : 'Terms & Conditions'}
+            </button>
           </div>
         </div>
       </footer>
 
-      {/* Privacy Policy Modal */}
+      {/* Modals & Cookie Banner */}
       <PrivacyPolicyModal
         isOpen={isPrivacyOpen}
         onClose={() => setIsPrivacyOpen(false)}
         lang={lang}
       />
+      <TermsModal
+        isOpen={isTermsOpen}
+        onClose={() => setIsTermsOpen(false)}
+        lang={lang}
+      />
+      <CookieBanner lang={lang} />
     </div>
   );
 }
