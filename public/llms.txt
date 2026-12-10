@@ -14,5 +14,5 @@ Windows 10/11, Premiere Pro 2022 or newer, free Gemini API key for online mode.
 
 ## Links
 - Website: https://amharic-sub.vercel.app/
-- Download: https://pub-a557fbd8062e4b4ea0a94914d8ac9862.r2.dev/AmharicSubs_Setup.exe
+- Download: https://pub-a557fbd8062e4b4ea0a94914d8ac9862.r2.dev/AmharicSubs_Setup.zip
 - Support: https://t.me/AmharicSubsSupportBot

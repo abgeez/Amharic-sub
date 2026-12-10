@@ -1,5 +1,5 @@
 export const DOWNLOAD_URL =
-  'https://pub-a557fbd8062e4b4ea0a94914d8ac9862.r2.dev/AmharicSubs_Setup.exe';
+  'https://pub-a557fbd8062e4b4ea0a94914d8ac9862.r2.dev/AmharicSubs_Setup.zip';
 
 export const BUY_URL = 'https://t.me/AmharicSubsBot';
 export const SUPPORT_URL = 'https://t.me/AmharicSubsSupportBot';
@@ -35,13 +35,13 @@ export const T = {
       features: 'ምን ይሰራል?',
       pricing: 'ዋጋ',
       faq: 'ጥያቄዎች',
-      download: 'አውርድ',
+      download: 'አውርድ (ZIP፣ 2 MB)',
     },
     hero: {
       label: 'ለPremiere Pro · Windows',
       title: 'የአማርኛ ሰብታይትል (Subtitle) በደቂቃዎች',
       text: 'ይህ ፕለጊን አብሮ በተጫነለት አርቴፊሻል ኢንተለጀንስ (AI) አማካኝነት የቪዲዮውን ድምጽ አዳምጦ ወደ ጽሑፍ ይቀይራል። በአማርኛ፣ በአፋን ኦሮሞ፣ በትግርኛ እና በእንግሊዝኛ ቋንቋዎች ይሰራል።',
-      downloadBtn: '⬇ ለ ዊንዶውስ(OS) አውርድ',
+      downloadBtn: 'አውርድ (ZIP፣ 2 MB)',
       buyBtn: 'በ ቴሌግራም ይግዙ',
       small:
         'Windows 10/11 · Premiere Pro 2022+ · 3 ቀን በነፃ',
@@ -134,11 +134,13 @@ export const T = {
     installHelp: {
       title: 'የመጫኛ እርዳታ',
       steps: [
-        'AmharicSubs_Setup.exe ን ያውርዱና ሁለት ጊዜ ይጫኑ (double-click)።',
-        'ሰማያዊ "Windows protected your PC" መስኮት ከመጣ አይደንግጡ — ፕሮግራሙ አዲስ ስለሆነ ብቻ ነው። "More info" ን ይጫኑ።',
-        'ከታች "Run anyway" ን ይጫኑ።',
-        'ጭነቱ ሲያልቅ "Finish" ን ይጫኑ፤ የአጠቃቀም መመሪያው ይከፈታል።',
-        'Premiere Pro ን ይክፈቱ → Window › Extensions › Amharic Subs።',
+        'AmharicSubs_Setup.zip ን ያውርዱ።',
+        'Chrome "Suspicious download blocked" ካለ፦ Ctrl + J ይጫኑ → ፋይሉ ላይ "Keep" (ወይም "Download suspicious file") ይምረጡ። ፕሮግራሙ አዲስ ስለሆነ ብቻ ነው።',
+        'zip ፋይሉ ላይ Right-click → "Extract All" → "Extract"።',
+        'በወጣው ፎልደር ውስጥ AmharicSubs_Setup.exe ን ሁለት ጊዜ ይጫኑ።',
+        'ሰማያዊ "Windows protected your PC" ከመጣ፦ "More info" → "Run anyway"።',
+        'Premiere Pro ን ዝግተው Install → Finish ይጫኑ።',
+        'Premiere Pro → Window › Extensions › Amharic Subs።',
       ],
       img1Caption: '1️⃣ More info ን ይጫኑ',
       img2Caption: '2️⃣ Run anyway ን ይጫኑ',
@@ -150,6 +152,10 @@ export const T = {
         {
           q: 'ቁልፉ መቼ ይደርሰኛል?',
           a: 'ስክሪንሾቱን ወይም ቁጥሩን ከላኩ በኋላ በ2 ደቂቃ ውስጥ ሲስተሙ አረጋግጦ ይልክልዎታል። ክፍያው በ USSD ከተፈፀመ ስክሪንሻት በመላክ በ ባለቤቱ በእጅ ይረጋግጣል።',
+        },
+        {
+          q: 'Chrome "Suspicious download blocked" አለ፤ ቫይረስ ነው?',
+          a: 'አይደለም። ፕሮግራሙ አዲስ ስለሆነ Chrome ገና አያውቀውም። Ctrl + J → "Keep" ይጫኑ።',
         },
         {
           q: '"Windows protected your PC" ብሎ ከለከለኝ፤ ምን ላድርግ?',
@@ -187,7 +193,7 @@ export const T = {
     },
     finalBand: {
       title: 'ዛሬውኑ ይሞክሩ – 3 ቀን በነፃ',
-      button: '⬇ ለ ዊንዶውስ(OS) አውርድ',
+      button: 'አውርድ (ZIP፣ 2 MB)',
     },
     footer: {
       buy: 'ይግዙ',
@@ -205,13 +211,13 @@ export const T = {
       features: 'Features',
       pricing: 'Pricing',
       faq: 'FAQ',
-      download: 'Download',
+      download: 'Download (ZIP, 2 MB)',
     },
     hero: {
       label: 'For Premiere Pro · Windows',
       title: 'Amharic subtitles in minutes',
       text: 'The AI listens to your video, writes the words and puts the subtitles right on your timeline. Amharic, Afaan Oromoo, Tigrinya and English.',
-      downloadBtn: '⬇ Download for Windows',
+      downloadBtn: 'Download (ZIP, 2 MB)',
       buyBtn: 'Buy on Telegram',
       small:
         'Windows 10/11 · Premiere Pro 2022+ · 3 days free',
@@ -305,11 +311,13 @@ export const T = {
     installHelp: {
       title: 'Installation help',
       steps: [
-        'Download AmharicSubs_Setup.exe and double-click it.',
-        'If a blue "Windows protected your PC" window appears, don\'t worry — it shows only because the app is new. Click "More info".',
-        'Then click "Run anyway" at the bottom.',
-        'When the install finishes, click "Finish" — the how-to guide opens.',
-        'Open Premiere Pro → Window › Extensions › Amharic Subs.',
+        'Download AmharicSubs_Setup.zip.',
+        'If Chrome says "Suspicious download blocked": press Ctrl + J → on the file choose "Keep" (or "Download suspicious file"). It only appears because the app is new.',
+        'Right-click the zip → "Extract All" → "Extract".',
+        'In the new folder, double-click AmharicSubs_Setup.exe.',
+        'If a blue "Windows protected your PC" window appears: "More info" → "Run anyway".',
+        'Close Premiere Pro, then press Install → Finish.',
+        'Premiere Pro → Window › Extensions › Amharic Subs.',
       ],
       img1Caption: '1️⃣ Click More info',
       img2Caption: '2️⃣ Click Run anyway',
@@ -322,6 +330,10 @@ export const T = {
         {
           q: 'When do I get my key?',
           a: 'Within 2 minutes after you send the screenshot or number the system can confirm automatically. If the payment was made via USSD, send a screenshot for manual verification by the owner.',
+        },
+        {
+          q: 'Chrome says "Suspicious download blocked" – is it a virus?',
+          a: 'No. The app is new, so Chrome does not know it yet. Press Ctrl + J → "Keep".',
         },
         {
           q: 'Windows says "Windows protected your PC" — what do I do?',
@@ -359,7 +371,7 @@ export const T = {
     },
     finalBand: {
       title: 'Try it today – 3 days free',
-      button: '⬇ Download for Windows',
+      button: 'Download (ZIP, 2 MB)',
     },
     footer: {
       buy: 'Buy',

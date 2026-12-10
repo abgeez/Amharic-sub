@@ -186,9 +186,9 @@ export default function App() {
 
             <a
               href={DOWNLOAD_URL}
-              download="AmharicSubs_Setup.exe"
+              download="AmharicSubs_Setup.zip"
               onClick={handleDownloadClick}
-              className="px-4 py-2 rounded-[10px] bg-[#0a84ff] hover:bg-[#0a84ff]/90 text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-all shadow-[0_0_20px_rgba(10,132,255,0.3)]"
+              className="px-3.5 sm:px-4 py-2 rounded-[10px] bg-[#0a84ff] hover:bg-[#0a84ff]/90 text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-all shadow-[0_0_20px_rgba(10,132,255,0.3)] whitespace-nowrap"
             >
               <Download className="w-4 h-4" />
               <span>{t.nav.download}</span>
@@ -227,7 +227,7 @@ export default function App() {
               <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
                 <a
                   href={DOWNLOAD_URL}
-                  download="AmharicSubs_Setup.exe"
+                  download="AmharicSubs_Setup.zip"
                   onClick={handleDownloadClick}
                   className="px-6 py-3.5 rounded-[10px] bg-[#0a84ff] hover:bg-[#0a84ff]/90 text-white font-semibold text-sm sm:text-base inline-flex items-center justify-center gap-2.5 transition-all shadow-[0_0_25px_rgba(10,132,255,0.4)] cursor-pointer"
                 >
@@ -690,7 +690,7 @@ export default function App() {
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <a
                 href={DOWNLOAD_URL}
-                download="AmharicSubs_Setup.exe"
+                download="AmharicSubs_Setup.zip"
                 onClick={handleDownloadClick}
                 className="px-8 py-4 rounded-[10px] bg-[#0a84ff] hover:bg-[#0a84ff]/90 text-white font-bold text-base inline-flex items-center gap-2.5 transition-all shadow-[0_0_30px_rgba(10,132,255,0.4)] cursor-pointer"
               >
