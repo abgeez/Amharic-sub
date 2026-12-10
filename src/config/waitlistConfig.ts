@@ -3,6 +3,8 @@ export const DOWNLOAD_URL =
 
 export const BUY_URL = 'https://t.me/AmharicSubsBot';
 export const SUPPORT_URL = 'https://t.me/AmharicSubsSupportBot';
+export const TELEGRAM_CHANNEL_URL = 'https://t.me/Amharic_Sub';
+export const ZIP_PASSWORD = 'Amharicsubs';
 
 export const ASSET_URLS = {
   logo: '/assets/aistudio/logo_2048__1__59e6870e.png',
@@ -35,13 +37,17 @@ export const T = {
       features: 'ምን ይሰራል?',
       pricing: 'ዋጋ',
       faq: 'ጥያቄዎች',
-      download: 'አውርድ (ZIP፣ 2 MB)',
+      download: 'ZIP አውርድ',
     },
     hero: {
       label: 'ለPremiere Pro · Windows',
       title: 'የአማርኛ ሰብታይትል (Subtitle) በደቂቃዎች',
       text: 'ይህ ፕለጊን አብሮ በተጫነለት አርቴፊሻል ኢንተለጀንስ (AI) አማካኝነት የቪዲዮውን ድምጽ አዳምጦ ወደ ጽሑፍ ይቀይራል። በአማርኛ፣ በአፋን ኦሮሞ፣ በትግርኛ እና በእንግሊዝኛ ቋንቋዎች ይሰራል።',
-      downloadBtn: 'አውርድ (ZIP፣ 2 MB)',
+      downloadBtn: 'ZIP አውርድ',
+      telegramExeBtn: 'EXE በTelegram ያውርዱ',
+      zipPasswordLabel: '🔑 የzip ይለፍ ቃል፦',
+      copyBtn: 'ኮፒ',
+      copiedBtn: 'Copied ✓',
       buyBtn: 'በ ቴሌግራም ይግዙ',
       small:
         'Windows 10/11 · Premiere Pro 2022+ · 3 ቀን በነፃ',
@@ -134,9 +140,9 @@ export const T = {
     installHelp: {
       title: 'የመጫኛ እርዳታ',
       steps: [
-        'AmharicSubs_Setup.zip ን ያውርዱ።',
-        'Chrome "Suspicious download blocked" ካለ፦ Ctrl + J ይጫኑ → ፋይሉ ላይ "Keep" (ወይም "Download suspicious file") ይምረጡ። ፕሮግራሙ አዲስ ስለሆነ ብቻ ነው።',
+        '"ZIP አውርድ" ን ይጫኑ (ወይም ፋይሉን ከTelegram ቻናላችን ያውርዱ)።',
         'zip ፋይሉ ላይ Right-click → "Extract All" → "Extract"።',
+        'ይለፍ ቃል ሲጠየቁ Amharicsubs ብለው ያስገቡ።',
         'በወጣው ፎልደር ውስጥ AmharicSubs_Setup.exe ን ሁለት ጊዜ ይጫኑ።',
         'ሰማያዊ "Windows protected your PC" ከመጣ፦ "More info" → "Run anyway"።',
         'Premiere Pro ን ዝግተው Install → Finish ይጫኑ።',
@@ -154,8 +160,8 @@ export const T = {
           a: 'ስክሪንሾቱን ወይም ቁጥሩን ከላኩ በኋላ በ2 ደቂቃ ውስጥ ሲስተሙ አረጋግጦ ይልክልዎታል። ክፍያው በ USSD ከተፈፀመ ስክሪንሻት በመላክ በ ባለቤቱ በእጅ ይረጋግጣል።',
         },
         {
-          q: 'Chrome "Suspicious download blocked" አለ፤ ቫይረስ ነው?',
-          a: 'አይደለም። ፕሮግራሙ አዲስ ስለሆነ Chrome ገና አያውቀውም። Ctrl + J → "Keep" ይጫኑ።',
+          q: 'zip ፋይሉ ይለፍ ቃል ይጠይቃል፤ ምንድነው?',
+          a: 'Amharicsubs (የመጀመሪያው A ትልቅ ፊደል ነው)።',
         },
         {
           q: '"Windows protected your PC" ብሎ ከለከለኝ፤ ምን ላድርግ?',
@@ -193,11 +199,12 @@ export const T = {
     },
     finalBand: {
       title: 'ዛሬውኑ ይሞክሩ – 3 ቀን በነፃ',
-      button: 'አውርድ (ZIP፣ 2 MB)',
+      button: 'ZIP አውርድ',
     },
     footer: {
       buy: 'ይግዙ',
       help: 'እገዛ',
+      channel: 'የTelegram ቻናላችን',
       credits: 'ምስጋና',
       copy: '© 2026 Amharic Subs · by Abgeez',
       privacy: 'Privacy Policy',
@@ -211,13 +218,17 @@ export const T = {
       features: 'Features',
       pricing: 'Pricing',
       faq: 'FAQ',
-      download: 'Download (ZIP, 2 MB)',
+      download: 'Download ZIP',
     },
     hero: {
       label: 'For Premiere Pro · Windows',
       title: 'Amharic subtitles in minutes',
       text: 'The AI listens to your video, writes the words and puts the subtitles right on your timeline. Amharic, Afaan Oromoo, Tigrinya and English.',
-      downloadBtn: 'Download (ZIP, 2 MB)',
+      downloadBtn: 'Download ZIP',
+      telegramExeBtn: 'Get the EXE on Telegram',
+      zipPasswordLabel: '🔑 Zip password:',
+      copyBtn: 'Copy',
+      copiedBtn: 'Copied ✓',
       buyBtn: 'Buy on Telegram',
       small:
         'Windows 10/11 · Premiere Pro 2022+ · 3 days free',
@@ -311,9 +322,9 @@ export const T = {
     installHelp: {
       title: 'Installation help',
       steps: [
-        'Download AmharicSubs_Setup.zip.',
-        'If Chrome says "Suspicious download blocked": press Ctrl + J → on the file choose "Keep" (or "Download suspicious file"). It only appears because the app is new.',
+        'Press "Download ZIP" (or get the file from our Telegram channel).',
         'Right-click the zip → "Extract All" → "Extract".',
+        'When asked for a password, type Amharicsubs.',
         'In the new folder, double-click AmharicSubs_Setup.exe.',
         'If a blue "Windows protected your PC" window appears: "More info" → "Run anyway".',
         'Close Premiere Pro, then press Install → Finish.',
@@ -332,8 +343,8 @@ export const T = {
           a: 'Within 2 minutes after you send the screenshot or number the system can confirm automatically. If the payment was made via USSD, send a screenshot for manual verification by the owner.',
         },
         {
-          q: 'Chrome says "Suspicious download blocked" – is it a virus?',
-          a: 'No. The app is new, so Chrome does not know it yet. Press Ctrl + J → "Keep".',
+          q: 'The zip asks for a password – what is it?',
+          a: 'Amharicsubs (capital A at the start).',
         },
         {
           q: 'Windows says "Windows protected your PC" — what do I do?',
@@ -371,11 +382,12 @@ export const T = {
     },
     finalBand: {
       title: 'Try it today – 3 days free',
-      button: 'Download (ZIP, 2 MB)',
+      button: 'Download ZIP',
     },
     footer: {
       buy: 'Buy',
       help: 'Help',
+      channel: 'Our Telegram channel',
       credits: 'Credits',
       copy: '© 2026 Amharic Subs · by Abgeez',
       privacy: 'Privacy Policy',

@@ -1,6 +1,6 @@
 import React from 'react';
 import { X, ShieldCheck } from 'lucide-react';
-import { BUY_URL, SUPPORT_URL } from '../config/waitlistConfig';
+import { BUY_URL, SUPPORT_URL, TELEGRAM_CHANNEL_URL } from '../config/waitlistConfig';
 
 interface PrivacyPolicyModalProps {
   isOpen: boolean;
@@ -97,7 +97,15 @@ export const PrivacyPolicyModal: React.FC<PrivacyPolicyModalProps> = ({
               <div className="space-y-1.5">
                 <h3 className="font-semibold text-[#f2f3f5]">3. የቴክኒክ ድጋፍ (Support)</h3>
                 <p>
-                  {renderWithLinks('ለማንኛውም ጥያቄ ወይም እርዳታ በ Telegram support (@AmharicSubsSupportBot) ሊያገኙን ይችላሉ።')}
+                  {renderWithLinks('ለማንኛውም ጥያቄ ወይም እርዳታ በ Telegram support (@AmharicSubsSupportBot) ሊያገኙን ይችላሉ። ')}{' '}
+                  <a
+                    href={TELEGRAM_CHANNEL_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#0a84ff] underline hover:opacity-80 font-medium"
+                  >
+                    የTelegram ቻናላችን
+                  </a>
                 </p>
               </div>
             </>
@@ -121,7 +129,15 @@ export const PrivacyPolicyModal: React.FC<PrivacyPolicyModalProps> = ({
               <div className="space-y-1.5">
                 <h3 className="font-semibold text-[#f2f3f5]">3. Technical Support</h3>
                 <p>
-                  {renderWithLinks('For assistance or inquiries, you can reach out anytime via Telegram support (@AmharicSubsSupportBot).')}
+                  {renderWithLinks('For assistance or inquiries, you can reach out anytime via Telegram support (@AmharicSubsSupportBot). ')}{' '}
+                  <a
+                    href={TELEGRAM_CHANNEL_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#0a84ff] underline hover:opacity-80 font-medium"
+                  >
+                    Our Telegram channel
+                  </a>
                 </p>
               </div>
             </>

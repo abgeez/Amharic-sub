@@ -10,6 +10,8 @@ import {
   Settings,
   ChevronDown,
   CheckCircle,
+  Copy,
+  Check,
   ShieldAlert,
   ExternalLink,
 } from 'lucide-react';
@@ -18,8 +20,21 @@ import {
   ASSET_URLS,
   BUY_URL,
   SUPPORT_URL,
+  TELEGRAM_CHANNEL_URL,
+  ZIP_PASSWORD,
   T,
 } from './config/waitlistConfig';
+
+const TelegramIcon = ({ className = 'w-5 h-5' }: { className?: string }) => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    className={className}
+    aria-hidden="true"
+  >
+    <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
+  </svg>
+);
 import { PrivacyPolicyModal } from './components/PrivacyPolicyModal';
 import { TermsModal } from './components/TermsModal';
 import { CookieBanner } from './components/CookieBanner';
@@ -42,6 +57,7 @@ export default function App() {
   const [isPrivacyOpen, setIsPrivacyOpen] = useState(false);
   const [isTermsOpen, setIsTermsOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [copiedZipPassword, setCopiedZipPassword] = useState(false);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
 
   const t = T[lang];
@@ -51,6 +67,14 @@ export default function App() {
     setTimeout(() => {
       setToastMessage(null);
     }, 6000);
+  };
+
+  const handleCopyZipPassword = () => {
+    navigator.clipboard.writeText(ZIP_PASSWORD);
+    setCopiedZipPassword(true);
+    setTimeout(() => {
+      setCopiedZipPassword(false);
+    }, 2000);
   };
 
   const screenshotList = [
@@ -224,25 +248,53 @@ export default function App() {
                 {t.hero.text}
               </p>
 
-              <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
-                <a
-                  href={DOWNLOAD_URL}
-                  download="AmharicSubs_Setup.zip"
-                  onClick={handleDownloadClick}
-                  className="px-6 py-3.5 rounded-[10px] bg-[#0a84ff] hover:bg-[#0a84ff]/90 text-white font-semibold text-sm sm:text-base inline-flex items-center justify-center gap-2.5 transition-all shadow-[0_0_25px_rgba(10,132,255,0.4)] cursor-pointer"
-                >
-                  <Download className="w-5 h-5" />
-                  <span>{t.hero.downloadBtn}</span>
-                </a>
+              <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-start gap-3.5">
+                <div className="flex flex-col gap-2.5">
+                  <a
+                    href={DOWNLOAD_URL}
+                    download="AmharicSubs_Setup.zip"
+                    onClick={handleDownloadClick}
+                    className="px-6 py-3.5 rounded-[10px] bg-[#0a84ff] hover:bg-[#0a84ff]/90 text-white font-semibold text-sm sm:text-base inline-flex items-center justify-center gap-2.5 transition-all shadow-[0_0_25px_rgba(10,132,255,0.4)] cursor-pointer"
+                  >
+                    <Download className="w-5 h-5" />
+                    <span>{t.hero.downloadBtn}</span>
+                  </a>
+
+                  <div className="flex items-center justify-between gap-2.5 px-3 py-2 rounded-[10px] bg-[#17181b] border border-[#2a2c31] text-xs">
+                    <div className="flex items-center gap-1.5 text-[#9aa0a9]">
+                      <span>{t.hero.zipPasswordLabel}</span>
+                      <code className="font-mono font-semibold text-[#f2f3f5] select-all tracking-wide bg-[#0f1012] px-1.5 py-0.5 rounded border border-[#2a2c31]">
+                        {ZIP_PASSWORD}
+                      </code>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={handleCopyZipPassword}
+                      className="px-2.5 py-1 rounded-md bg-[#2a2c31]/70 hover:bg-[#0a84ff] text-[#f2f3f5] font-medium inline-flex items-center gap-1 transition-colors cursor-pointer shrink-0"
+                    >
+                      {copiedZipPassword ? (
+                        <>
+                          <Check className="w-3.5 h-3.5 text-emerald-400" />
+                          <span>{t.hero.copiedBtn}</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="w-3.5 h-3.5" />
+                          <span>{t.hero.copyBtn}</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </div>
 
                 <a
-                  href={BUY_URL}
+                  href={TELEGRAM_CHANNEL_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-6 py-3.5 rounded-[10px] bg-[#17181b] hover:bg-[#2a2c31] border border-[#2a2c31] text-[#f2f3f5] font-semibold text-sm sm:text-base inline-flex items-center justify-center gap-2.5 transition-all cursor-pointer"
+                  className="px-6 py-3.5 rounded-[10px] bg-transparent hover:bg-[#17181b] border border-[#2a2c31] hover:border-[#0a84ff]/60 text-[#f2f3f5] font-semibold text-sm sm:text-base inline-flex items-center justify-center gap-2.5 transition-all cursor-pointer"
                 >
-                  <span>{t.hero.buyBtn}</span>
-                  <ExternalLink className="w-4 h-4 text-[#9aa0a9]" />
+                  <TelegramIcon className="w-5 h-5 text-[#0a84ff]" />
+                  <span>{t.hero.telegramExeBtn}</span>
                 </a>
               </div>
 
@@ -687,25 +739,53 @@ export default function App() {
               {t.finalBand.title}
             </h2>
 
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <a
-                href={DOWNLOAD_URL}
-                download="AmharicSubs_Setup.zip"
-                onClick={handleDownloadClick}
-                className="px-8 py-4 rounded-[10px] bg-[#0a84ff] hover:bg-[#0a84ff]/90 text-white font-bold text-base inline-flex items-center gap-2.5 transition-all shadow-[0_0_30px_rgba(10,132,255,0.4)] cursor-pointer"
-              >
-                <Download className="w-5 h-5" />
-                <span>{t.finalBand.button}</span>
-              </a>
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-start justify-center gap-4">
+              <div className="flex flex-col gap-2.5">
+                <a
+                  href={DOWNLOAD_URL}
+                  download="AmharicSubs_Setup.zip"
+                  onClick={handleDownloadClick}
+                  className="px-8 py-4 rounded-[10px] bg-[#0a84ff] hover:bg-[#0a84ff]/90 text-white font-bold text-base inline-flex items-center justify-center gap-2.5 transition-all shadow-[0_0_30px_rgba(10,132,255,0.4)] cursor-pointer"
+                >
+                  <Download className="w-5 h-5" />
+                  <span>{t.finalBand.button}</span>
+                </a>
+
+                <div className="flex items-center justify-between gap-2.5 px-3 py-2 rounded-[10px] bg-[#17181b] border border-[#2a2c31] text-xs">
+                  <div className="flex items-center gap-1.5 text-[#9aa0a9]">
+                    <span>{t.hero.zipPasswordLabel}</span>
+                    <code className="font-mono font-semibold text-[#f2f3f5] select-all tracking-wide bg-[#0f1012] px-1.5 py-0.5 rounded border border-[#2a2c31]">
+                      {ZIP_PASSWORD}
+                    </code>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleCopyZipPassword}
+                    className="px-2.5 py-1 rounded-md bg-[#2a2c31]/70 hover:bg-[#0a84ff] text-[#f2f3f5] font-medium inline-flex items-center gap-1 transition-colors cursor-pointer shrink-0"
+                  >
+                    {copiedZipPassword ? (
+                      <>
+                        <Check className="w-3.5 h-3.5 text-emerald-400" />
+                        <span>{t.hero.copiedBtn}</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-3.5 h-3.5" />
+                        <span>{t.hero.copyBtn}</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+              </div>
 
               <a
-                href={BUY_URL}
+                href={TELEGRAM_CHANNEL_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-8 py-4 rounded-[10px] bg-[#17181b] hover:bg-[#2a2c31] border border-[#2a2c31] text-[#f2f3f5] font-semibold text-base inline-flex items-center gap-2 transition-all cursor-pointer"
+                className="px-8 py-4 rounded-[10px] bg-transparent hover:bg-[#17181b] border border-[#2a2c31] hover:border-[#0a84ff]/60 text-[#f2f3f5] font-semibold text-base inline-flex items-center justify-center gap-2.5 transition-all cursor-pointer"
               >
-                <span>{t.hero.buyBtn}</span>
-                <ExternalLink className="w-4 h-4 text-[#9aa0a9]" />
+                <TelegramIcon className="w-5 h-5 text-[#0a84ff]" />
+                <span>{t.hero.telegramExeBtn}</span>
               </a>
             </div>
           </div>
@@ -763,6 +843,14 @@ export default function App() {
               className="hover:text-[#f2f3f5] transition-colors"
             >
               {t.footer.help}
+            </a>
+            <a
+              href={TELEGRAM_CHANNEL_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-[#f2f3f5] transition-colors"
+            >
+              {t.footer.channel}
             </a>
             <a
               href="#credits"
