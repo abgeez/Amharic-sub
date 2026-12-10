@@ -7,9 +7,18 @@ export const SUPPORT_URL = 'https://t.me/AmharicSubsSupportBot';
 export const ASSET_URLS = {
   logo: '/assets/aistudio/logo_2048__1__59e6870e.png',
   favicon: '/assets/aistudio/AmharicSubs_icon_512__1__c81deb62.png',
-  panelSubtitles: '/assets/aistudio/panel_subtitles_2332e977.png',
-  panelTranslate: '/assets/aistudio/panel_translate_ebf9860a.png',
-  panelSilence: '/assets/aistudio/panel_silence_2038f118.png',
+  panelSubtitles:
+    'https://pub-a557fbd8062e4b4ea0a94914d8ac9862.r2.dev/panel_subtitles.png?v=101',
+  panelSubtitlesFallback: '/assets/aistudio/panel_subtitles__1__e974f9e8.png',
+  panelTranslate:
+    'https://pub-a557fbd8062e4b4ea0a94914d8ac9862.r2.dev/panel_translate.png?v=101',
+  panelTranslateFallback: '/assets/aistudio/panel_translate__1__793ace50.png',
+  panelSilence:
+    'https://pub-a557fbd8062e4b4ea0a94914d8ac9862.r2.dev/panel_silence.png?v=101',
+  panelSilenceFallback: '/assets/aistudio/panel_silence__1__e9ae6717.png',
+  panelSettings:
+    'https://pub-a557fbd8062e4b4ea0a94914d8ac9862.r2.dev/panel_settings.png?v=101',
+  panelSettingsFallback: '/assets/aistudio/panel_settings__1__a0d90365.png',
   payTelebirr: '/assets/aistudio/pay_example_telebirr__1__2851920e.png',
   payCbe: '/assets/aistudio/pay_example_cbe__1__02c10038.png',
   smartscreen1:
@@ -43,56 +52,62 @@ export const T = {
     },
     features: [
       {
-        title: 'AI subtitle',
-        desc: 'ቪዲዮውን ሰምቶ ይጽፋል።',
+        title: 'ሦስት ሁነታ',
+        desc: 'Best (ምርጥ ሰዓት፣ በኢንተርኔት)፣ Low (ፈጣን፣ በኢንተርኔት)፣ Offline (ያለ ኢንተርኔት፣ አማርኛ ብቻ)',
       },
       {
-        title: 'ትክክለኛ ሰዓት',
-        desc: 'ጽሑፉ ከድምፁ ጋር እኩል ይመጣል (Gemini 3.5)።',
+        title: '4 ቋንቋ በአንድ ጠቅታ',
+        desc: 'አማርኛ፣ English፣ Afaan Oromoo፣ ትግርኛ',
+      },
+      {
+        title: 'ቀጥታ ወደ Timeline',
+        desc: 'በአንድ ቁልፍ subtitle ይሰራል፤ "Add captions to the timeline" ብለው በቀጥታ ወደ Premiere',
+      },
+      {
+        title: 'Caption style',
+        desc: 'የጽሑፍ ርዝመትና የመስመር ብዛት (1 ወይም 2) በ "Caption style"',
       },
       {
         title: 'ትርጉም',
-        desc: 'subtitle ን ወደ ሌላ ቋንቋ ይተረጉማል (ኢንተርኔት ያስፈልጋል)።',
+        desc: 'ትርጉም በ4ቱ ቋንቋዎች መካከል',
       },
       {
-        title: 'ዝምታ ማጥፊያ',
-        desc: 'ዝም ያሉ ቦታዎችን ያገኛል።',
+        title: 'ዝምታ ማስወገጃ',
+        desc: 'Gentle / Normal / Strong – በአንድ ጠቅታ',
       },
       {
-        title: 'ያለ ኢንተርኔት',
-        desc: 'አንዴ ካወረዱ በኋላ አማርኛን ያለ ኢንተርኔት ይሰራል።',
-      },
-      {
-        title: 'የራስዎ ቅርፅ',
-        desc: 'የመስመሩን ርዝመት እና 1 ወይም 2 መስመር ይመርጣሉ።',
+        title: 'ቀላል Settings',
+        desc: 'License፣ API key፣ Offline ሞዴል',
       },
     ],
     howItWorks: {
       title: 'እንዴት እንደሚሰራ',
       steps: [
-        'አውርደው ይጫኑ',
-        'Premiere ውስጥ፦ Window › Extensions › Amharic Subs',
-        'Generate ይጫኑ → መጠኑን ይምረጡ → Create captions',
+        'Premiere → Window › Extensions › Amharic Subs',
+        'ሁነታና ቋንቋ ይምረጡ',
+        '"Generate subtitles" ይጫኑ',
+        '"Add captions to the timeline" ይጫኑ',
       ],
+      settingsTip: 'Settings በፓነሉ ላይኛው ቀኝ በኩል ያለው ⚙ ምልክት ነው።',
     },
     screenshots: {
       title: 'የፕለጊኑ ገጽታዎች',
-      captions: ['Subtitles', 'Translate', 'Silence'],
+      captions: ['Subtitles', 'Translate', 'Silence', 'Settings'],
     },
     models: {
-      title: 'የሚደግፏቸው የAI ሞዴሎች',
+      title: 'ሦስቱ ሁነታዎች (Three Modes)',
       items: [
         {
-          title: 'Gemini 3.5 — ትክክለኛ ሰዓት (የሚመከር)',
-          desc: 'ለተሻለ የሰዓት ግጥም እና ጥራት።',
+          title: 'Best — ምርጥ ሰዓት (በኢንተርኔት)',
+          desc: 'ለተሻለ የሰዓት ግጥምና ጥራት፤ ኢንተርኔት ያስፈልገዋል።',
         },
         {
-          title: 'Gemini 2.5 Flash-Lite — ፈጣን፣ ሰዓቱ ግን ትንሽ ያንሳል',
-          desc: 'ለፈጣን ዝግጅት።',
+          title: 'Low — ፈጣን (በኢንተርኔት)',
+          desc: 'በጣም ፈጣን የሆነ ዝግጅት፤ ኢንተርኔት ያስፈልገዋል።',
         },
         {
-          title: 'SaarAI Amharic-ASR-v1 (2.5 GB) — Offline',
-          desc: 'ያለ ኢንተርኔት፣ API key አያስፈልገውም፤ ሙሉ በሙሉ በኮምፒውተርዎ ላይ ይሰራል።',
+          title: 'Offline — ያለ ኢንተርኔት (አማርኛ ብቻ)',
+          desc: 'ያለ ዋይፋይና ያለ API key በ SaarAI Amharic-ASR-v1 (2.5 GB) በኮምፒውተርዎ ላይ ይሰራል (አማርኛ ብቻ)።',
         },
       ],
     },
@@ -150,7 +165,7 @@ export const T = {
         },
         {
           q: "'DAILY limit' ቢለኝ?",
-          a: "የዛሬው ነፃ ገደብ አልቋል። ሌላ ሞዴል (2.5) ይምረጡ ወይም በAI Studio 'Create API key in new project' ብለው አዲስ key ያውጡ።",
+          a: "የዛሬው ነፃ ገደብ አልቋል። በAI Studio 'Create API key in new project' ብለው አዲስ key ያውጡ ወይም Offline ሁነታን ይጠቀሙ።",
         },
         {
           q: 'Mac ላይ ይሰራል?',
@@ -207,56 +222,62 @@ export const T = {
     },
     features: [
       {
-        title: 'AI subtitle',
-        desc: 'It listens and writes the words.',
+        title: 'Three modes',
+        desc: 'Best (best timing, online), Low (faster, online), Offline (no internet, Amharic only)',
       },
       {
-        title: 'Accurate timing',
-        desc: 'Text appears together with the voice (Gemini 3.5).',
+        title: '4 languages in one tap',
+        desc: 'Amharic, English, Afaan Oromoo, Tigrinya',
       },
       {
-        title: 'Translate',
-        desc: 'Translates your subtitles (needs internet).',
+        title: 'Straight to Timeline',
+        desc: 'One button makes the subtitles; "Add captions to the timeline" puts them straight into Premiere',
+      },
+      {
+        title: 'Caption style',
+        desc: 'Caption length and 1 or 2 lines under "Caption style"',
+      },
+      {
+        title: 'Translation',
+        desc: 'Translation between the 4 languages',
       },
       {
         title: 'Silence remover',
-        desc: 'Finds the silent parts.',
+        desc: 'Gentle / Normal / Strong – one tap',
       },
       {
-        title: 'Works offline',
-        desc: 'After one download, Amharic works without internet.',
-      },
-      {
-        title: 'Your style',
-        desc: 'Choose the line length and 1 or 2 lines.',
+        title: 'Simple Settings',
+        desc: 'License, API key, Offline model',
       },
     ],
     howItWorks: {
-      title: 'How it works',
+      title: 'How to use',
       steps: [
-        'Download and install',
-        'In Premiere: Window › Extensions › Amharic Subs',
-        'Press Generate → choose the size → Create captions',
+        'Premiere → Window › Extensions › Amharic Subs',
+        'Choose mode and language',
+        'Press "Generate subtitles"',
+        'Press "Add captions to the timeline"',
       ],
+      settingsTip: 'Settings is the ⚙ button at the top right of the panel.',
     },
     screenshots: {
       title: 'Plugin screenshots',
-      captions: ['Subtitles', 'Translate', 'Silence'],
+      captions: ['Subtitles', 'Translate', 'Silence', 'Settings'],
     },
     models: {
-      title: 'Supported AI Models',
+      title: 'The Three Modes',
       items: [
         {
-          title: 'Gemini 3.5 — best timing (recommended)',
-          desc: 'For top-tier accuracy and timing sync.',
+          title: 'Best — Best timing (Online)',
+          desc: 'For top-tier accuracy and timing sync; requires internet.',
         },
         {
-          title: 'Gemini 2.5 Flash-Lite — fast, timing a bit less accurate',
-          desc: 'For quick rough cuts.',
+          title: 'Low — Faster (Online)',
+          desc: 'For quick turnaround; requires internet.',
         },
         {
-          title: 'SaarAI Amharic-ASR-v1 (2.5 GB) — Offline',
-          desc: 'No internet, no API key needed; runs 100% locally on your computer.',
+          title: 'Offline — No internet (Amharic only)',
+          desc: 'Runs 100% locally with SaarAI Amharic-ASR-v1 (2.5 GB) without Wi-Fi or API key (Amharic only).',
         },
       ],
     },
@@ -316,7 +337,7 @@ export const T = {
         },
         {
           q: "It says 'DAILY limit'?",
-          a: "Today's free limit is used. Choose another model (2.5) or create a new key with 'Create API key in new project'.",
+          a: "Today's free limit is used. Create a new key with 'Create API key in new project' in AI Studio or switch to Offline mode.",
         },
         {
           q: 'Does it work on Mac?',

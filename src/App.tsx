@@ -7,10 +7,9 @@ import {
   Scissors,
   Cpu,
   Sliders,
+  Settings,
   ChevronDown,
   CheckCircle,
-  Copy,
-  Check,
   ShieldAlert,
   ExternalLink,
 } from 'lucide-react';
@@ -43,8 +42,6 @@ export default function App() {
   const [isPrivacyOpen, setIsPrivacyOpen] = useState(false);
   const [isTermsOpen, setIsTermsOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
-  const [copiedLink, setCopiedLink] = useState(false);
-  const [activeGalleryIndex, setActiveGalleryIndex] = useState(0);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
 
   const t = T[lang];
@@ -56,16 +53,27 @@ export default function App() {
     }, 6000);
   };
 
-  const handleCopyLink = () => {
-    navigator.clipboard.writeText(DOWNLOAD_URL);
-    setCopiedLink(true);
-    setTimeout(() => setCopiedLink(false), 3000);
-  };
-
-  const galleryImages = [
-    ASSET_URLS.panelSubtitles,
-    ASSET_URLS.panelTranslate,
-    ASSET_URLS.panelSilence,
+  const screenshotList = [
+    {
+      title: t.screenshots.captions[0] || 'Subtitles',
+      url: ASSET_URLS.panelSubtitles,
+      fallback: ASSET_URLS.panelSubtitlesFallback,
+    },
+    {
+      title: t.screenshots.captions[1] || 'Translate',
+      url: ASSET_URLS.panelTranslate,
+      fallback: ASSET_URLS.panelTranslateFallback,
+    },
+    {
+      title: t.screenshots.captions[2] || 'Silence',
+      url: ASSET_URLS.panelSilence,
+      fallback: ASSET_URLS.panelSilenceFallback,
+    },
+    {
+      title: t.screenshots.captions[3] || 'Settings',
+      url: ASSET_URLS.panelSettings,
+      fallback: ASSET_URLS.panelSettingsFallback,
+    },
   ];
 
   const renderWithLinks = (text: string) => {
@@ -135,7 +143,7 @@ export default function App() {
           </div>
           <button
             onClick={() => setToastMessage(null)}
-            className="text-[#9aa0a9] hover:text-[#f2f3f5] text-sm"
+            className="text-[#9aa0a9] hover:text-[#f2f3f5] text-sm cursor-pointer"
           >
             ✕
           </button>
@@ -243,7 +251,7 @@ export default function App() {
               </div>
             </div>
 
-            {/* Right Column: Screenshot with soft blue glow */}
+            {/* Right Column: Hero Screenshot */}
             <div className="lg:col-span-5 flex justify-center">
               <div className="relative w-full max-w-[380px]">
                 <div className="absolute inset-0 bg-[#0a84ff]/25 blur-[40px] rounded-3xl pointer-events-none" />
@@ -256,12 +264,16 @@ export default function App() {
                       <span className="w-2.5 h-2.5 rounded-full bg-[#2a2c31]" />
                     </div>
                     <span>Amharic Subs</span>
-                    <span className="text-[#0a84ff]">v1.0</span>
+                    <span className="text-[#0a84ff] font-mono">v1.0.1</span>
                   </div>
 
                   <div className="rounded-[10px] overflow-hidden bg-[#0f1012] border border-[#2a2c31] flex items-center justify-center">
                     <img
                       src={ASSET_URLS.panelSubtitles}
+                      onError={(e) => {
+                        (e.target as HTMLImageElement).src =
+                          ASSET_URLS.panelSubtitlesFallback;
+                      }}
                       alt="Amharic Subs panel subtitles"
                       className="w-full max-w-[360px] max-h-[500px] object-contain block"
                     />
@@ -272,21 +284,22 @@ export default function App() {
           </div>
         </section>
 
-        {/* 3. FEATURES */}
+        {/* 3. FEATURES (7 Items for v1.0.1) */}
         <section
           id="features"
           className="py-20 px-6 border-t border-[#2a2c31] bg-[#0f1012]"
         >
           <div className="max-w-[1200px] mx-auto space-y-12">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
               {t.features.map((feat, idx) => {
-                const icons = [
+                const featureIcons = [
+                  <Cpu className="w-5 h-5 text-[#0a84ff]" />,
+                  <Languages className="w-5 h-5 text-[#0a84ff]" />,
                   <Sparkles className="w-5 h-5 text-[#0a84ff]" />,
-                  <Clock className="w-5 h-5 text-[#0a84ff]" />,
+                  <Sliders className="w-5 h-5 text-[#0a84ff]" />,
                   <Languages className="w-5 h-5 text-[#0a84ff]" />,
                   <Scissors className="w-5 h-5 text-[#0a84ff]" />,
-                  <Cpu className="w-5 h-5 text-[#0a84ff]" />,
-                  <Sliders className="w-5 h-5 text-[#0a84ff]" />,
+                  <Settings className="w-5 h-5 text-[#0a84ff]" />,
                 ];
                 return (
                   <div
@@ -294,7 +307,9 @@ export default function App() {
                     className="p-6 rounded-[14px] bg-[#17181b] border border-[#2a2c31] hover:border-[#0a84ff]/50 transition-all space-y-4"
                   >
                     <div className="w-10 h-10 rounded-[10px] bg-[#0a84ff]/10 border border-[#0a84ff]/20 flex items-center justify-center">
-                      {icons[idx]}
+                      {featureIcons[idx] || (
+                        <Sparkles className="w-5 h-5 text-[#0a84ff]" />
+                      )}
                     </div>
                     <div className="space-y-1.5">
                       <h3 className="text-base font-semibold text-[#f2f3f5] font-display">
@@ -311,22 +326,22 @@ export default function App() {
           </div>
         </section>
 
-        {/* 4. HOW IT WORKS */}
+        {/* 4. HOW IT WORKS (4 steps + settings tip) */}
         <section className="py-20 px-6 border-t border-[#2a2c31] bg-[#17181b]/40">
-          <div className="max-w-[1200px] mx-auto space-y-12">
+          <div className="max-w-[1200px] mx-auto space-y-10">
             <div className="text-center max-w-xl mx-auto space-y-3">
               <h2 className="text-2xl sm:text-3xl font-bold font-display text-[#f2f3f5]">
                 {t.howItWorks.title}
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {t.howItWorks.steps.map((stepText, idx) => (
                 <div
                   key={idx}
                   className="p-6 rounded-[14px] bg-[#17181b] border border-[#2a2c31] space-y-4 relative"
                 >
-                  <div className="text-2xl font-bold font-mono text-[#0a84ff]/60">
+                  <div className="text-2xl font-bold font-mono text-[#0a84ff]/70">
                     0{idx + 1}
                   </div>
                   <p className="text-sm sm:text-base text-[#f2f3f5] font-medium leading-relaxed">
@@ -335,47 +350,84 @@ export default function App() {
                 </div>
               ))}
             </div>
+
+            {t.howItWorks.settingsTip && (
+              <div className="flex items-center justify-center gap-2.5 text-xs sm:text-sm text-[#9aa0a9] bg-[#17181b] border border-[#2a2c31] rounded-[12px] p-4 max-w-xl mx-auto text-center">
+                <Settings className="w-4 h-4 text-[#0a84ff] shrink-0" />
+                <span>{t.howItWorks.settingsTip}</span>
+              </div>
+            )}
           </div>
         </section>
 
-        {/* 5. SCREENSHOTS GALLERY (3 tabs: Subtitles, Translate, Silence) */}
+        {/* 5. SCREENSHOTS GALLERY (4 panels: Subtitles, Translate, Silence, Settings - side-by-side desktop, swipeable mobile) */}
         <section className="py-20 px-6 border-t border-[#2a2c31] bg-[#0f1012]">
-          <div className="max-w-[1000px] mx-auto space-y-10">
+          <div className="max-w-[1200px] mx-auto space-y-8">
             <div className="text-center max-w-xl mx-auto space-y-3">
               <h2 className="text-2xl sm:text-3xl font-bold font-display text-[#f2f3f5]">
                 {t.screenshots.title}
               </h2>
             </div>
 
-            <div className="flex flex-col items-center space-y-6">
-              <div className="w-full max-w-[380px] rounded-[14px] bg-[#17181b] border border-[#2a2c31] p-3 shadow-2xl">
-                <div className="rounded-[10px] overflow-hidden bg-[#0f1012] border border-[#2a2c31] flex items-center justify-center">
-                  <img
-                    src={galleryImages[activeGalleryIndex]}
-                    alt={t.screenshots.captions[activeGalleryIndex]}
-                    className="w-full max-w-[360px] max-h-[500px] object-contain block"
-                  />
-                </div>
-              </div>
-              <p className="text-sm font-medium text-[#f2f3f5] text-center">
-                {activeGalleryIndex + 1}. {t.screenshots.captions[activeGalleryIndex]}
-              </p>
+            {/* Quick jump tabs for mobile */}
+            <div className="flex md:hidden items-center justify-center gap-2 flex-wrap">
+              {screenshotList.map((item, idx) => (
+                <button
+                  key={idx}
+                  onClick={() => {
+                    const el = document.getElementById(`screenshot-${idx}`);
+                    el?.scrollIntoView({
+                      behavior: 'smooth',
+                      block: 'nearest',
+                      inline: 'center',
+                    });
+                  }}
+                  className="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#17181b] border border-[#2a2c31] text-[#9aa0a9] hover:text-[#f2f3f5] hover:border-[#0a84ff] cursor-pointer"
+                >
+                  {idx + 1}. {item.title}
+                </button>
+              ))}
+            </div>
 
-              <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
-                {t.screenshots.captions.map((cap, idx) => (
-                  <button
-                    key={idx}
-                    onClick={() => setActiveGalleryIndex(idx)}
-                    className={`px-4 py-2 rounded-[10px] text-xs sm:text-sm font-medium transition-all cursor-pointer ${
-                      activeGalleryIndex === idx
-                        ? 'bg-[#0a84ff] text-white shadow-[0_0_15px_rgba(10,132,255,0.4)]'
-                        : 'bg-[#17181b] border border-[#2a2c31] text-[#9aa0a9] hover:text-[#f2f3f5]'
-                    }`}
-                  >
-                    {idx + 1}. {cap}
-                  </button>
-                ))}
-              </div>
+            {/* Screenshots grid: side-by-side on desktop (4 cols), swipeable horizontal carousel on mobile */}
+            <div className="flex overflow-x-auto snap-x snap-mandatory gap-5 pb-6 pt-2 scrollbar-none md:grid md:grid-cols-4 md:gap-5 md:overflow-visible">
+              {screenshotList.map((item, idx) => (
+                <div
+                  id={`screenshot-${idx}`}
+                  key={idx}
+                  className="shrink-0 w-[82vw] max-w-[310px] snap-center md:w-full md:max-w-none rounded-[14px] bg-[#17181b] border border-[#2a2c31] p-3 shadow-2xl flex flex-col justify-between transition-all hover:border-[#0a84ff]/40"
+                >
+                  <div className="px-2 py-1.5 flex items-center justify-between border-b border-[#2a2c31] mb-2.5 text-[11px] font-medium text-[#9aa0a9]">
+                    <div className="flex items-center gap-1">
+                      <span className="w-2 h-2 rounded-full bg-[#2a2c31]" />
+                      <span className="w-2 h-2 rounded-full bg-[#2a2c31]" />
+                      <span className="w-2 h-2 rounded-full bg-[#2a2c31]" />
+                    </div>
+                    <span className="truncate">{item.title}</span>
+                    <span className="text-[#0a84ff] font-mono text-[10px]">
+                      v1.0.1
+                    </span>
+                  </div>
+
+                  <div className="rounded-[10px] overflow-hidden bg-[#0f1012] border border-[#2a2c31] flex items-center justify-center p-1 min-h-[380px]">
+                    <img
+                      src={item.url}
+                      onError={(e) => {
+                        (e.target as HTMLImageElement).src = item.fallback;
+                      }}
+                      alt={item.title}
+                      loading="lazy"
+                      className="w-full h-auto max-h-[580px] object-contain block rounded"
+                    />
+                  </div>
+
+                  <div className="pt-3 text-center">
+                    <p className="text-xs sm:text-sm font-semibold text-[#f2f3f5] font-display">
+                      {idx + 1}. {item.title}
+                    </p>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </section>
