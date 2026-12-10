@@ -1,200 +1,163 @@
 export const DOWNLOAD_URL =
   'https://pub-a557fbd8062e4b4ea0a94914d8ac9862.r2.dev/AmharicSubs_Setup.exe';
-export const ASSETS = 'https://pub-a557fbd8062e4b4ea0a94914d8ac9862.r2.dev/';
 
-export const TELEGRAM_BOT_URL = 'https://t.me/AmharicSubsBot';
-export const TELEGRAM_SUPPORT_URL = 'https://t.me/AmharicSubsSupportBot';
+export const BUY_URL = 'https://t.me/AmharicSubsBot';
+export const SUPPORT_URL = 'https://t.me/AmharicSubsSupportBot';
 
 export const ASSET_URLS = {
-  logo: ASSETS + 'logo_2048.png',
-  favicon: ASSETS + 'AmharicSubs_icon_512.png',
-  panelSubtitles: ASSETS + 'panel_subtitles.png',
-  panelTranslate: ASSETS + 'panel_translate.png',
-  panelSilence: ASSETS + 'panel_silence.png',
-  panelSettings: ASSETS + 'panel_settings.png',
-  payTelebirr: ASSETS + 'pay_example_telebirr.png',
-  payCbe: ASSETS + 'pay_example_cbe.png',
+  logo: '/assets/aistudio/logo_2048__1__59e6870e.png',
+  favicon: '/assets/aistudio/AmharicSubs_icon_512__1__c81deb62.png',
+  panelSubtitles: '/assets/aistudio/panel_subtitles_2332e977.png',
+  panelTranslate: '/assets/aistudio/panel_translate_ebf9860a.png',
+  panelSilence: '/assets/aistudio/panel_silence_2038f118.png',
+  panelSettings: '/assets/aistudio/panel_settings_4d2ed281.png',
+  payTelebirr: '/assets/aistudio/pay_example_telebirr__1__2851920e.png',
+  payCbe: '/assets/aistudio/pay_example_cbe__1__02c10038.png',
 };
 
-export const CONTENT = {
+export const T = {
   am: {
     nav: {
-      features: 'ባህሪያት',
+      features: 'ምን ይሰራል?',
       pricing: 'ዋጋ',
       faq: 'ጥያቄዎች',
-      download: 'Download',
+      download: 'አውርድ',
     },
     hero: {
-      badge: 'Adobe Premiere Pro Plugin · Windows',
-      headline: 'የአማርኛ Subtitle በደቂቃዎች — በPremiere Pro ውስጥ',
-      description:
-        'AI ቪዲዮዎን ያዳምጣል፣ ይጽፋል፣ captions በቀጥታ timeline ላይ ያስቀምጣል። አማርኛ፣ Afaan Oromoo፣ ትግርኛ እና English።',
-      downloadBtn: '⬇ Download for Windows',
-      buyBtn: 'Telegram ላይ ይግዙ',
-      subText: 'Windows 10/11 · Premiere Pro 2023+ · 3 ቀን በነፃ ይሞክሩ',
-      fileDetails: 'AmharicSubs_Setup.exe · 3.5 MB · Windows 10/11',
-      mobileWarning:
-        'ፕለጊኑ የሚሰራው በWindows ኮምፒውተር ላይ ነው – ሊንኩን ለኮምፒውተርዎ ያስቀምጡ',
+      label: 'ለPremiere Pro · Windows',
+      title: 'የአማርኛ subtitle በደቂቃዎች',
+      text: 'ቪዲዮዎን AI ያዳምጣል፣ ይጽፋል፣ subtitle ን በቀጥታ timeline ላይ ያስቀምጣል። አማርኛ፣ Afaan Oromoo፣ ትግርኛ እና English።',
+      downloadBtn: '⬇ ለWindows አውርድ',
+      buyBtn: 'በTelegram ይግዙ',
+      small:
+        'AmharicSubs_Setup.exe · 3.6 MB · Windows 10/11 · Premiere Pro 2023+ · 3 ቀን በነፃ',
+      phoneNote:
+        'ፕለጊኑ የሚሰራው በWindows ኮምፒውተር ላይ ነው – ሊንኩን ኮፒ አድርገው በኮምፒውተርዎ ይክፈቱ።',
       copyLinkBtn: 'ሊንክ ኮፒ አድርግ',
       linkCopied: 'ሊንኩ ተኮርጇል ✓',
     },
-    features: {
-      title: 'ቁልፍ ባህሪያት',
-      subtitle: 'ለሰነድ፣ ዩቲዩብ እና ፊልም አዘጋጆች የተሰራ ኃይለኛ የ Premiere Pro ፕለጊን',
-      items: [
-        {
-          title: 'Subtitle በAI',
-          desc: 'አማርኛ፣ Oromo፣ ትግርኛ እና English በድምፅ ማወቂያ በሰንኮንዶች ያዘጋጁ።',
-        },
-        {
-          title: 'ትክክለኛ ጊዜ',
-          desc: 'captions ከድምፁ ጋር በትክክል ይገጥማሉ (Timecode sync)።',
-        },
-        {
-          title: 'ትርጉም',
-          desc: 'subtitleን ከአንዱ ቋንቋ ወደ ሌላው በቀላሉ መተርጎም ይችላሉ።',
-        },
-        {
-          title: 'ዝምታ ማስወገጃ',
-          desc: 'በቪዲዮው ውስጥ ፀጥታ ያለባቸውን (silence) ቦታዎች በፍጥነት ያገኛል/ያጸዳል።',
-        },
-        {
-          title: 'Offline አማርኛ',
-          desc: 'ያለ ኢንተርኔት (locally) በአማርኛ መስራት ይችላሉ።',
-        },
-        {
-          title: 'የራስዎ ቅርፅ',
-          desc: 'የመስመር ርዝመትና 1 ወይም 2 መስመር እንዲሆን በምርጫዎ ያስተካክሉ።',
-        },
-      ],
-    },
+    features: [
+      {
+        title: 'AI subtitle',
+        desc: 'ቪዲዮውን ሰምቶ ይጽፋል።',
+      },
+      {
+        title: 'ትክክለኛ ሰዓት',
+        desc: 'ጽሑፉ ከድምፁ ጋር እኩል ይመጣል (Gemini 3.5)።',
+      },
+      {
+        title: 'ትርጉም',
+        desc: 'subtitle ን ወደ ሌላ ቋንቋ ይተረጉማል (ኢንተርኔት ያስፈልጋል)።',
+      },
+      {
+        title: 'ዝምታ ማጥፊያ',
+        desc: 'ዝም ያሉ ቦታዎችን ያገኛል።',
+      },
+      {
+        title: 'ያለ ኢንተርኔት',
+        desc: 'አንዴ ካወረዱ በኋላ አማርኛን ያለ ኢንተርኔት ይሰራል።',
+      },
+      {
+        title: 'የራስዎ ቅርፅ',
+        desc: 'የመስመሩን ርዝመት እና 1 ወይም 2 መስመር ይመርጣሉ።',
+      },
+    ],
     howItWorks: {
       title: 'እንዴት እንደሚሰራ',
-      subtitle: 'በ3 ቀላል እርምጃዎች ጀምር',
       steps: [
-        {
-          step: '01',
-          title: 'ያውርዱና ይጫኑ',
-          desc: 'Setup ፋይሉን አውርደው በኮምፒውተርዎ ይጫኑ።',
-        },
-        {
-          step: '02',
-          title: 'Premiere ውስጥ ይክፈቱ',
-          desc: 'Premiere › Window › Extensions › Amharic Subs ይምረጡ።',
-        },
-        {
-          step: '03',
-          title: 'Captions ይፍጠሩ',
-          desc: '"Generate subtitles" ይጫኑ › ቅርፁን ይምረጡ › "Create captions".',
-        },
+        'አውርደው ይጫኑ',
+        'Premiere ውስጥ፦ Window › Extensions › Amharic Subs',
+        'Generate ይጫኑ → መጠኑን ይምረጡ → Create captions',
       ],
     },
     screenshots: {
       title: 'የፕለጊኑ ገጽታዎች',
-      subtitle: 'ቀላል እና ዘመናዊ የ Premiere Pro ፓነል',
+      captions: ['Subtitles', 'Translate', 'Silence', 'Settings'],
+    },
+    models: {
+      title: 'የሚደግፏቸው የAI ሞዴሎች',
       items: [
         {
-          img: ASSET_URLS.panelSubtitles,
-          caption: '1. Subtitles & Timelines – ቋንቋ ይምረጡና ጽሁፍ ያመንጩ',
+          title: 'Gemini 3.5 — ትክክለኛ ሰዓት (የሚመከር)',
+          desc: 'ለተሻለ የሰዓት ግጥም እና ጥራት።',
         },
         {
-          img: ASSET_URLS.panelTranslate,
-          caption: '2. Translation – ጽሁፍን ወደ ተለያዩ ቋንቋዎች መተርጎም',
+          title: 'Gemini 2.5 Flash-Lite — ፈጣን፣ ሰዓቱ ግን ትንሽ ያንሳል',
+          desc: 'ለፈጣን ዝግጅት።',
         },
         {
-          img: ASSET_URLS.panelSilence,
-          caption: '3. Silence Remover – የጸጥታ ቦታዎችን ማስተካከል',
-        },
-        {
-          img: ASSET_URLS.panelSettings,
-          caption: '4. Settings & Activation – የቁልፍ ማግበር እና ምርጫዎች',
+          title:
+            'Offline — ያለ ኢንተርኔት፣ API key አያስፈልገውም (Small 0.4 GB ወይም Best 2.5 GB)',
+          desc: 'ያለ ዋይፋይ ሙሉ በሙሉ በኮምፒውተርዎ ውስጥ ይሰራል።',
         },
       ],
     },
     pricing: {
-      title: 'ቀላል እና ግልጽ ዋጋ',
-      badge: '3 ቀን በነፃ – ክፍያ አይጠየቅም',
+      title: 'የአንድ ጊዜ ክፍያ',
       price: '400 ብር',
-      per: 'አንድ ጊዜ ክፍያ · ለአንድ ኮምፒውተር',
-      features: [
-        'ሁሉም ባህሪያት ተካትተዋል',
-        'Offline አማርኛ ሁነታ',
-        'ነፃ ዝማኔዎች (Free Updates)',
-        'Telegram የቴክኒክ ድጋፍ',
-      ],
-      buyBtn: 'Telegram ላይ ይግዙ',
-      paymentNote: 'ክፍያ፦ ቴሌብር ወይም ንግድ ባንክ (CBE)',
+      per: 'አንዴ ብቻ ይከፍላሉ · ለአንድ ኮምፒውተር',
+      list: 'ሁሉም ባህሪያት · Offline አማርኛ · ነፃ update · የTelegram እገዛ',
+      badge: '3 ቀን በነፃ ይሞክሩ – ክፍያ አይጠየቅም',
+      button: 'በTelegram ይግዙ',
+      small: 'በቴሌብር ወይም በንግድ ባንክ',
     },
     howToPay: {
       title: 'እንዴት እንደሚከፍሉ',
-      subtitle: 'በ3 ደቂቃ ውስጥ ቁልፍዎን ያግኙ',
       steps: [
-        {
-          num: '1',
-          title: 'በቴሌብር ወይም በንግድ ባንክ ይክፈሉ',
-          desc: 'ከታች ያሉትን የሂሳብ ቁጥሮች በመጠቀም ክፍያውን ይፈጽሙ።',
-        },
-        {
-          num: '2',
-          title: 'ቁጥሩን ለቦቱ ይላኩ',
-          desc: 'የግብይት ቁጥሩን ለ @AmharicSubsBot ይላኩ (ንግድ ባንክ ሲጠየቁ የሂሳብ ቁጥርዎ የመጨረሻ 4 አሃዞች)።',
-        },
-        {
-          num: '3',
-          title: 'ቁልፉን ያስገቡ',
-          desc: 'የፈቃድ ቁልፍ (License Key) ያገኛሉ › Settings › Activate ይበሉ።',
-        },
+        'በቴሌብር ወይም በንግድ ባንክ ይክፈሉ',
+        'የክፍያ ቁጥሩን (Transaction ID) ለ@AmharicSubsBot ይላኩ። ንግድ ባንክ ከሆነ ሲጠየቁ የከፈሉበትን ሂሳብ የመጨረሻ 4 ቁጥሮች ይላኩ።',
+        'ቁልፍ ይደርስዎታል → Settings › Activate',
       ],
+      exampleNote: 'ምሳሌ ብቻ ነው – የግል መረጃ ተደብቋል',
       telebirrLabel: 'ቴሌብር (Telebirr)',
       cbeLabel: 'ንግድ ባንክ (CBE)',
     },
     installHelp: {
       title: 'የመጫኛ እርዳታ',
-      tipTitle: "Windows 'protected your PC' ካለ፦",
-      tipDesc: 'More info የሚለውን በመጫን Run anyway የሚለውን ይምረጡ።',
-      stepsTitle: 'የመጫኛ ቅደም ተከተል፦',
-      steps: [
-        'Adobe Premiere Pro መዘጋቱን ያረጋግጡ',
-        'AmharicSubs_Setup.exe ን ያስኪዱ',
-        'Online ወይም Online + Offline ሞጁል ይምረጡ',
-        'Install በማድረግ ጨርሱ',
-      ],
+      tip: "Windows 'protected your PC' ካለ፦ More info › Run anyway ይጫኑ።",
+      steps:
+        'Premiere ን ይዝጉ → AmharicSubs_Setup.exe ን ይክፈቱ → Online ወይም Online + Offline ይምረጡ → Install → Finish',
+      updateNote:
+        'አዲስ version ሲወጣ ፕለጊኑ ራሱ ያሳውቅዎታል (Update now)።',
     },
     faq: {
       title: 'ተደጋጋሚ ጥያቄዎች',
       items: [
         {
-          q: 'Gemini API key ምንድነው?',
-          a: 'ነፃ ነው፤ በGmail ከ aistudio.google.com/apikey በ2 ደቂቃ ማግኘት ይችላሉ። Offline ሁነታ ሲጠቀሙ ግን key አያስፈልገውም።',
+          q: 'API key ምንድነው? ይከፈልበትን?',
+          a: 'ነፃ ነው። በGmail ከ aistudio.google.com/apikey በ2 ደቂቃ ያገኙታል። Offline ሲጠቀሙ አያስፈልግም።',
         },
         {
           q: 'ያለ ኢንተርኔት ይሰራል?',
-          a: 'አዎ፣ Offline አማርኛ ሞጁሉን አንድ ጊዜ ካወረዱ በኋላ ያለ ኢንተርኔት ሙሉ በሙሉ መስራት ይችላሉ።',
+          a: 'አዎ፣ Offline ሞዴሉን አንዴ ካወረዱ subtitle ይሰራል። ትርጉም ግን ኢንተርኔት ይፈልጋል።',
+        },
+        {
+          q: "'DAILY limit' ቢለኝ?",
+          a: "የዛሬው ነፃ ገደብ አልቋል። ሌላ ሞዴል (2.5) ይምረጡ ወይም በAI Studio 'Create API key in new project' ብለው አዲስ key ያውጡ።",
         },
         {
           q: 'Mac ላይ ይሰራል?',
-          a: 'ለአሁኑ Windows (10/11) ብቻ የተሰራ ነው።',
+          a: 'ለአሁን Windows ብቻ።',
         },
         {
-          q: 'ቁልፉን ወደ ሌላ ኮምፒውተር ማዛወር ይቻላል?',
-          a: 'አዎ፣ አስፈላጊ ሲሆን @AmharicSubsSupportBot ን በማነጋገር ማዛወር ይችላሉ።',
-        },
-        {
-          q: 'ሌላ ችግር ቢያጋጥመኝ የዴት እረዳት አገኛለሁ?',
-          a: 'በማንኛውም ሰዓት @AmharicSubsSupportBot ን ማነጋገር ይችላሉ።',
+          q: 'ኮምፒውተር ብቀይርስ?',
+          a: '@AmharicSubsSupportBot ን ያናግሩ፤ ቁልፍዎን እናዛውራለን።',
         },
       ],
     },
     finalBand: {
       title: 'ዛሬውኑ ይሞክሩ – 3 ቀን በነፃ',
-      downloadBtn: '⬇ Download for Windows',
+      button: '⬇ ለWindows አውርድ',
     },
     footer: {
+      buy: 'ይግዙ',
+      help: 'እገዛ',
       copy: '© 2026 Amharic Subs · by Abgeez',
-      buyLink: 'ይግዙ (@AmharicSubsBot)',
-      supportLink: 'እርዳታ (@AmharicSubsSupportBot)',
       privacy: 'Privacy Policy',
+      terms: 'Terms & Conditions',
     },
+    toast:
+      'ማውረድ ጀምሯል ✓ ፋይሉን ይክፈቱ። Windows ቢያስጠነቅቅ፦ More info › Run anyway',
   },
   en: {
     nav: {
@@ -204,175 +167,137 @@ export const CONTENT = {
       download: 'Download',
     },
     hero: {
-      badge: 'Adobe Premiere Pro Plugin · Windows',
-      headline: 'Amharic subtitles in minutes — right inside Premiere Pro',
-      description:
-        'AI listens to your video, transcribes, and places captions directly on the timeline. Supports Amharic, Afaan Oromoo, Tigrinya, and English.',
+      label: 'For Premiere Pro · Windows',
+      title: 'Amharic subtitles in minutes',
+      text: 'The AI listens to your video, writes the words and puts the subtitles right on your timeline. Amharic, Afaan Oromoo, Tigrinya and English.',
       downloadBtn: '⬇ Download for Windows',
       buyBtn: 'Buy on Telegram',
-      subText: 'Windows 10/11 · Premiere Pro 2023+ · Try free for 3 days',
-      fileDetails: 'AmharicSubs_Setup.exe · 3.5 MB · Windows 10/11',
-      mobileWarning:
-        'The plugin runs on Windows computers – save this link for your computer',
+      small:
+        'AmharicSubs_Setup.exe · 3.6 MB · Windows 10/11 · Premiere Pro 2023+ · 3 days free',
+      phoneNote:
+        'The plugin runs on a Windows computer – copy the link and open it on your PC.',
       copyLinkBtn: 'Copy Link',
       linkCopied: 'Link Copied ✓',
     },
-    features: {
-      title: 'Key Features',
-      subtitle: 'A powerful Premiere Pro plugin built for video editors and creators',
-      items: [
-        {
-          title: 'AI Subtitles',
-          desc: 'Generate Amharic, Oromo, Tigrinya, and English captions instantly using AI speech recognition.',
-        },
-        {
-          title: 'Precise Timecode',
-          desc: 'Captions sync perfectly with your audio track automatically.',
-        },
-        {
-          title: 'Translation',
-          desc: 'Easily translate subtitles from one language to another inside the panel.',
-        },
-        {
-          title: 'Silence Remover',
-          desc: 'Quickly detect and clean up silent gaps in your video timeline.',
-        },
-        {
-          title: 'Offline Amharic',
-          desc: 'Work locally in Amharic without requiring an internet connection.',
-        },
-        {
-          title: 'Custom Formatting',
-          desc: 'Customize line length and choose between 1 or 2 lines per caption.',
-        },
-      ],
-    },
+    features: [
+      {
+        title: 'AI subtitle',
+        desc: 'It listens and writes the words.',
+      },
+      {
+        title: 'Accurate timing',
+        desc: 'Text appears together with the voice (Gemini 3.5).',
+      },
+      {
+        title: 'Translate',
+        desc: 'Translates your subtitles (needs internet).',
+      },
+      {
+        title: 'Silence remover',
+        desc: 'Finds the silent parts.',
+      },
+      {
+        title: 'Works offline',
+        desc: 'After one download, Amharic works without internet.',
+      },
+      {
+        title: 'Your style',
+        desc: 'Choose the line length and 1 or 2 lines.',
+      },
+    ],
     howItWorks: {
-      title: 'How It Works',
-      subtitle: 'Get started in 3 simple steps',
+      title: 'How it works',
       steps: [
-        {
-          step: '01',
-          title: 'Download & Install',
-          desc: 'Download the setup file and install it on your PC.',
-        },
-        {
-          step: '02',
-          title: 'Open in Premiere',
-          desc: 'Go to Premiere › Window › Extensions › Amharic Subs.',
-        },
-        {
-          step: '03',
-          title: 'Create Captions',
-          desc: 'Click "Generate subtitles" › select style › "Create captions".',
-        },
+        'Download and install',
+        'In Premiere: Window › Extensions › Amharic Subs',
+        'Press Generate → choose the size → Create captions',
       ],
     },
     screenshots: {
-      title: 'Plugin Screenshots',
-      subtitle: 'Clean and modern Premiere Pro panel interface',
+      title: 'Plugin screenshots',
+      captions: ['Subtitles', 'Translate', 'Silence', 'Settings'],
+    },
+    models: {
+      title: 'Supported AI Models',
       items: [
         {
-          img: ASSET_URLS.panelSubtitles,
-          caption: '1. Subtitles & Timelines – Choose language and transcribe',
+          title: 'Gemini 3.5 — best timing (recommended)',
+          desc: 'For top-tier accuracy and timing sync.',
         },
         {
-          img: ASSET_URLS.panelTranslate,
-          caption: '2. Translation – Translate subtitles across languages',
+          title: 'Gemini 2.5 Flash-Lite — fast, timing a bit less accurate',
+          desc: 'For quick rough cuts.',
         },
         {
-          img: ASSET_URLS.panelSilence,
-          caption: '3. Silence Remover – Clean up timeline silence',
-        },
-        {
-          img: ASSET_URLS.panelSettings,
-          caption: '4. Settings & Activation – License key and preferences',
+          title: 'Offline — no internet, no API key (Small 0.4 GB or Best 2.5 GB)',
+          desc: 'Runs 100% locally on your machine without Wi-Fi.',
         },
       ],
     },
     pricing: {
-      title: 'Simple, Transparent Pricing',
-      badge: '3 Days Free – No Payment Required',
-      price: '400 ETB',
-      per: 'One-time payment · For one computer',
-      features: [
-        'All features included',
-        'Offline Amharic mode',
-        'Free updates',
-        'Telegram technical support',
-      ],
-      buyBtn: 'Buy on Telegram',
-      paymentNote: 'Payment: Telebirr or Commercial Bank of Ethiopia (CBE)',
+      title: 'One-time payment',
+      price: '400 Birr',
+      per: 'Pay once · for one computer',
+      list: 'All features · Offline Amharic · Free updates · Telegram support',
+      badge: 'Try 3 days free – no payment needed',
+      button: 'Buy on Telegram',
+      small: 'Pay with telebirr or CBE',
     },
     howToPay: {
-      title: 'How to Pay',
-      subtitle: 'Get your license key in 3 minutes',
+      title: 'How to pay',
       steps: [
-        {
-          num: '1',
-          title: 'Pay via Telebirr or CBE',
-          desc: 'Send payment using the official account numbers.',
-        },
-        {
-          num: '2',
-          title: 'Send receipt to Bot',
-          desc: 'Send transaction reference to @AmharicSubsBot (CBE: last 4 digits of your account when prompted).',
-        },
-        {
-          num: '3',
-          title: 'Activate Key',
-          desc: 'Receive your license key › go to Settings › Activate.',
-        },
+        'Pay with telebirr or CBE',
+        'Send the Transaction ID to @AmharicSubsBot. For CBE, when asked, send the last 4 digits of the account you paid from.',
+        'You get a key → Settings › Activate',
       ],
+      exampleNote: 'Examples only – personal details hidden',
       telebirrLabel: 'Telebirr',
       cbeLabel: 'CBE Bank',
     },
     installHelp: {
-      title: 'Installation Help',
-      tipTitle: "If Windows shows 'protected your PC':",
-      tipDesc: 'Click More info and select Run anyway.',
-      stepsTitle: 'Installation steps:',
-      steps: [
-        'Make sure Adobe Premiere Pro is closed',
-        'Run AmharicSubs_Setup.exe',
-        'Select Online or Online + Offline components',
-        'Click Install to finish',
-      ],
+      title: 'Installation help',
+      tip: "If Windows says 'protected your PC': click More info › Run anyway.",
+      steps:
+        'Close Premiere → open AmharicSubs_Setup.exe → choose Online or Online + Offline → Install → Finish',
+      updateNote: 'When a new version is out, the plugin tells you (Update now).',
     },
     faq: {
-      title: 'Frequently Asked Questions',
+      title: 'Frequently asked questions',
       items: [
         {
-          q: 'What is a Gemini API key?',
-          a: 'It is free and takes 2 minutes with Gmail at aistudio.google.com/apikey. Offline mode does not require an API key.',
+          q: 'What is the API key? Do I pay?',
+          a: 'It is free. Get it in 2 minutes at aistudio.google.com/apikey with Gmail. Not needed for offline.',
         },
         {
-          q: 'Does it work offline?',
-          a: 'Yes, once you download the Offline Amharic model, you can work fully offline.',
+          q: 'Does it work without internet?',
+          a: 'Yes, after downloading the offline model once. Translation still needs internet.',
         },
         {
-          q: 'Does it support Mac?',
-          a: 'Currently available for Windows (10/11) only.',
+          q: "It says 'DAILY limit'?",
+          a: "Today's free limit is used. Choose another model (2.5) or create a new key with 'Create API key in new project'.",
         },
         {
-          q: 'Can I transfer my license to another PC?',
-          a: 'Yes, contact @AmharicSubsSupportBot when you need to transfer.',
+          q: 'Does it work on Mac?',
+          a: 'Windows only for now.',
         },
         {
-          q: 'Need help or support?',
-          a: 'Contact @AmharicSubsSupportBot at any time.',
+          q: 'I changed my computer?',
+          a: 'Message @AmharicSubsSupportBot and we move your key.',
         },
       ],
     },
     finalBand: {
       title: 'Try it today – 3 days free',
-      downloadBtn: '⬇ Download for Windows',
+      button: '⬇ Download for Windows',
     },
     footer: {
+      buy: 'Buy',
+      help: 'Help',
       copy: '© 2026 Amharic Subs · by Abgeez',
-      buyLink: 'Buy (@AmharicSubsBot)',
-      supportLink: 'Support (@AmharicSubsSupportBot)',
       privacy: 'Privacy Policy',
+      terms: 'Terms & Conditions',
     },
+    toast:
+      'Download started ✓ Open the file. If Windows warns: More info › Run anyway',
   },
 };
