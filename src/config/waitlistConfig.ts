@@ -48,7 +48,7 @@ export const T = {
       zipPasswordLabel: '🔑 የzip ይለፍ ቃል፦',
       copyBtn: 'ኮፒ',
       copiedBtn: 'Copied ✓',
-      buyBtn: 'በ ቴሌግራም ይግዙ',
+      buyBtn: 'በቴሌግራም ይግዙ',
       small:
         'Windows 10/11 · Premiere Pro 2022+ · 3 ቀን በነፃ',
       phoneNote:
