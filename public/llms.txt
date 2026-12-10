@@ -1,0 +1,18 @@
+# Amharic Subs
+> AI plugin for Adobe Premiere Pro (Windows) that creates Amharic subtitles/captions automatically on the timeline. Made in Ethiopia.
+
+## What it does
+- Auto Amharic subtitles with Google Gemini (online) or offline (SaarAI Amharic-ASR-v1)
+- Translate subtitles: Amharic, Afaan Oromoo, Tigrinya, English
+- Silence remover
+
+## Requirements
+Windows 10/11, Premiere Pro 2022 or newer, free Gemini API key for online mode.
+
+## Price
+3-day free trial, then a one-time license paid with telebirr or CBE via https://t.me/AmharicSubsBot
+
+## Links
+- Website: https://amharic-sub.vercel.app/
+- Download: https://pub-a557fbd8062e4b4ea0a94914d8ac9862.r2.dev/AmharicSubs_Setup.exe
+- Support: https://t.me/AmharicSubsSupportBot

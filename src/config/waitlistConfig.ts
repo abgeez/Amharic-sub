@@ -112,6 +112,7 @@ export const T = {
         'የክፍያውን ስክሪንሾት ለ @AmharicSubsBot ይላኩ — ወይም የግብይት ቁጥሩን ይጻፉ (ቴሌብር: CE12AB34CD ፣ ንግድ ባንክ: FT24123ABCDE)። ንግድ ባንክ ከሆነ botው ከጠየቀ የከፈሉበትን አካውንት የመጨረሻ 4 ቁጥሮች ይላኩ።',
         'ቁልፍ (AS-XXXX-XXXX-XXXX) ይደርስዎታል → plugin ውስጥ Settings › Activate።',
       ],
+      ussdNote: 'ክፍያው በ USSD ከተፈፀመ ስክሪንሻት በመላክ በ ባለቤቱ በእጅ ይረጋግጣል።',
       telebirrLabel: 'ቴሌብር (Telebirr)',
       cbeLabel: 'ንግድ ባንክ (CBE)',
     },
@@ -133,7 +134,7 @@ export const T = {
       items: [
         {
           q: 'ቁልፉ መቼ ይደርሰኛል?',
-          a: 'ስክሪንሾቱን ወይም ቁጥሩን ከላኩ በኋላ በ2 ደቂቃ ውስጥ ሲስተሙ አረጋግጦ ይልክልዎታል።',
+          a: 'ስክሪንሾቱን ወይም ቁጥሩን ከላኩ በኋላ በ2 ደቂቃ ውስጥ ሲስተሙ አረጋግጦ ይልክልዎታል። ክፍያው በ USSD ከተፈፀመ ስክሪንሻት በመላክ በ ባለቤቱ በእጅ ይረጋግጣል።',
         },
         {
           q: '"Windows protected your PC" ብሎ ከለከለኝ፤ ምን ላድርግ?',
@@ -275,6 +276,8 @@ export const T = {
         'Send a screenshot of the payment to @AmharicSubsBot — or type the transaction number (telebirr: CE12AB34CD, CBE: FT24123ABCDE). For CBE, if the bot asks, send the last 4 digits of the account you paid from.',
         'You get a key (AS-XXXX-XXXX-XXXX) → in the plugin open Settings › Activate.',
       ],
+      ussdNote:
+        'If the payment was made via USSD, send a screenshot for manual verification by the owner.',
       telebirrLabel: 'Telebirr',
       cbeLabel: 'CBE Bank',
     },
@@ -297,7 +300,7 @@ export const T = {
       items: [
         {
           q: 'When do I get my key?',
-          a: 'Within 2 minutes after you send the screenshot or number the system can confirm automatically.',
+          a: 'Within 2 minutes after you send the screenshot or number the system can confirm automatically. If the payment was made via USSD, send a screenshot for manual verification by the owner.',
         },
         {
           q: 'Windows says "Windows protected your PC" — what do I do?',

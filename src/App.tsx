@@ -502,6 +502,12 @@ export default function App() {
                 </div>
               </div>
             </div>
+
+            {t.howToPay.ussdNote && (
+              <p className="text-xs text-center text-[#9aa0a9] pt-2">
+                {t.howToPay.ussdNote}
+              </p>
+            )}
           </div>
         </section>
 
