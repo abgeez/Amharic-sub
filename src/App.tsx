@@ -101,6 +101,27 @@ export default function App() {
     });
   };
 
+  const renderCreditText = (text: string) => {
+    const urlRegex = /(https?:\/\/[^\s)]+)/g;
+    const parts = text.split(urlRegex);
+    return parts.map((part, i) => {
+      if (part.startsWith('http')) {
+        return (
+          <a
+            key={i}
+            href={part}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[#0a84ff] underline hover:opacity-80 break-all font-mono text-[11px]"
+          >
+            {part}
+          </a>
+        );
+      }
+      return part;
+    });
+  };
+
   return (
     <div className="min-h-screen flex flex-col justify-between bg-[#0f1012] text-[#f2f3f5] font-sans selection:bg-[#0a84ff] selection:text-white">
       {/* Toast Notification */}
@@ -481,37 +502,79 @@ export default function App() {
                 </div>
               </div>
             </div>
-
-            <p className="text-xs text-center text-[#9aa0a9]">
-              {t.howToPay.exampleNote}
-            </p>
           </div>
         </section>
 
         {/* 9. INSTALL HELP */}
         <section className="py-16 px-6 border-t border-[#2a2c31] bg-[#0f1012]">
           <div className="max-w-[800px] mx-auto">
-            <div className="p-6 sm:p-8 rounded-[14px] bg-[#17181b] border border-[#2a2c31] space-y-5">
-              <div className="flex items-start gap-3">
-                <div className="w-10 h-10 rounded-[10px] bg-amber-500/10 text-amber-400 flex items-center justify-center shrink-0 mt-0.5">
+            <div className="p-6 sm:p-8 rounded-[14px] bg-[#17181b] border border-[#2a2c31] space-y-6">
+              <div className="flex items-center gap-3 border-b border-[#2a2c31] pb-4">
+                <div className="w-10 h-10 rounded-[10px] bg-[#0a84ff]/10 text-[#0a84ff] flex items-center justify-center shrink-0">
                   <ShieldAlert className="w-5 h-5" />
                 </div>
-                <div className="space-y-1">
-                  <h3 className="text-base font-semibold text-[#f2f3f5] font-display">
-                    {t.installHelp.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-[#9aa0a9] leading-relaxed">
-                    {t.installHelp.tip}
+                <h3 className="text-lg sm:text-xl font-semibold text-[#f2f3f5] font-display">
+                  {t.installHelp.title}
+                </h3>
+              </div>
+
+              {/* Numbered Steps */}
+              <div className="space-y-3.5">
+                {t.installHelp.steps.map((step, idx) => (
+                  <div key={idx} className="flex items-start gap-3">
+                    <span className="w-6 h-6 rounded-full bg-[#0a84ff]/15 text-[#0a84ff] border border-[#0a84ff]/30 text-xs font-bold font-mono flex items-center justify-center shrink-0 mt-0.5">
+                      {idx + 1}
+                    </span>
+                    <p className="text-xs sm:text-sm text-[#f2f3f5] leading-relaxed">
+                      {step}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              {/* Side by side images on desktop, stacked on mobile */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-2">
+                <div className="p-3 sm:p-4 rounded-[14px] bg-[#0f1012] border border-[#2a2c31] space-y-3 flex flex-col items-center">
+                  <div className="w-full rounded-[10px] overflow-hidden bg-[#17181b] border border-[#2a2c31] flex items-center justify-center">
+                    <img
+                      src={ASSET_URLS.smartscreen1}
+                      onError={(e) => {
+                        (e.target as HTMLImageElement).src =
+                          ASSET_URLS.smartscreen1Fallback;
+                      }}
+                      alt={t.installHelp.img1Caption}
+                      loading="lazy"
+                      className="w-full h-auto object-contain block"
+                    />
+                  </div>
+                  <p className="text-xs sm:text-sm font-semibold text-[#f2f3f5] text-center">
+                    {t.installHelp.img1Caption}
+                  </p>
+                </div>
+
+                <div className="p-3 sm:p-4 rounded-[14px] bg-[#0f1012] border border-[#2a2c31] space-y-3 flex flex-col items-center">
+                  <div className="w-full rounded-[10px] overflow-hidden bg-[#17181b] border border-[#2a2c31] flex items-center justify-center">
+                    <img
+                      src={ASSET_URLS.smartscreen2}
+                      onError={(e) => {
+                        (e.target as HTMLImageElement).src =
+                          ASSET_URLS.smartscreen2Fallback;
+                      }}
+                      alt={t.installHelp.img2Caption}
+                      loading="lazy"
+                      className="w-full h-auto object-contain block"
+                    />
+                  </div>
+                  <p className="text-xs sm:text-sm font-semibold text-[#f2f3f5] text-center">
+                    {t.installHelp.img2Caption}
                   </p>
                 </div>
               </div>
 
-              <div className="pt-3 border-t border-[#2a2c31] space-y-2 text-xs sm:text-sm text-[#9aa0a9] leading-relaxed">
-                <p>{t.installHelp.steps}</p>
-                <p className="text-[#f2f3f5] font-medium">
-                  {t.installHelp.updateNote}
-                </p>
-              </div>
+              {/* Small Note Under Images */}
+              <p className="text-xs text-center text-[#9aa0a9] pt-1">
+                {t.installHelp.securityNote}
+              </p>
             </div>
           </div>
         </section>
@@ -589,6 +652,29 @@ export default function App() {
             </div>
           </div>
         </section>
+
+        {/* CREDITS SECTION */}
+        <section
+          id="credits"
+          className="py-12 px-6 border-t border-[#2a2c31] bg-[#0f1012]"
+        >
+          <div className="max-w-[850px] mx-auto space-y-4">
+            <h3 className="text-xs font-semibold tracking-wider uppercase text-[#f2f3f5] font-display">
+              {t.credits.title}
+            </h3>
+
+            <div className="space-y-3 text-xs text-[#9aa0a9] leading-relaxed">
+              {t.credits.items.map((item, idx) => (
+                <div key={idx} className="flex items-start gap-2.5">
+                  <span className="text-[#0a84ff] text-base leading-none mt-0.5">•</span>
+                  <div className="whitespace-pre-line flex-1">
+                    {renderCreditText(item)}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
       </main>
 
       {/* 12. FOOTER */}
@@ -619,6 +705,12 @@ export default function App() {
               className="hover:text-[#f2f3f5] transition-colors"
             >
               {t.footer.help}
+            </a>
+            <a
+              href="#credits"
+              className="hover:text-[#f2f3f5] underline underline-offset-4 transition-colors cursor-pointer"
+            >
+              {t.footer.credits}
             </a>
             <button
               onClick={() => setIsPrivacyOpen(true)}

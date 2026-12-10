@@ -12,6 +12,12 @@ export const ASSET_URLS = {
   panelSilence: '/assets/aistudio/panel_silence_2038f118.png',
   payTelebirr: '/assets/aistudio/pay_example_telebirr__1__2851920e.png',
   payCbe: '/assets/aistudio/pay_example_cbe__1__02c10038.png',
+  smartscreen1:
+    'https://pub-a557fbd8062e4b4ea0a94914d8ac9862.r2.dev/smartscreen_1.jpg',
+  smartscreen1Fallback: '/assets/aistudio/image_55cddf74.png',
+  smartscreen2:
+    'https://pub-a557fbd8062e4b4ea0a94914d8ac9862.r2.dev/smartscreen_2.jpg',
+  smartscreen2Fallback: '/assets/aistudio/image_bce278c4.png',
 };
 
 export const T = {
@@ -29,7 +35,7 @@ export const T = {
       downloadBtn: '⬇ ለ ዊንዶውስ(OS) አውርድ',
       buyBtn: 'በ ቴሌግራም ይግዙ',
       small:
-        'AmharicSubs_Setup.exe · 3.6 MB · Windows 10/11 · Premiere Pro 2022+ · 3 ቀን በነፃ',
+        'Windows 10/11 · Premiere Pro 2022+ · 3 ቀን በነፃ',
       phoneNote:
         'ፕለጊኑ የሚሰራው በWindows ኮምፒውተር ላይ ነው – ሊንኩን ኮፒ አድርገው በኮምፒውተርዎ ይክፈቱ።',
       copyLinkBtn: 'ሊንክ ኮፒ አድርግ',
@@ -84,6 +90,10 @@ export const T = {
           title: 'Gemini 2.5 Flash-Lite — ፈጣን፣ ሰዓቱ ግን ትንሽ ያንሳል',
           desc: 'ለፈጣን ዝግጅት።',
         },
+        {
+          title: 'SaarAI Amharic-ASR-v1 (2.5 GB) — Offline',
+          desc: 'ያለ ኢንተርኔት፣ API key አያስፈልገውም፤ ሙሉ በሙሉ በኮምፒውተርዎ ላይ ይሰራል።',
+        },
       ],
     },
     pricing: {
@@ -98,25 +108,37 @@ export const T = {
     howToPay: {
       title: 'እንዴት እንደሚከፍሉ',
       steps: [
-        'በቴሌብር ወይም በንግድ ባንክ ይክፈሉ',
-        'የክፍያ ቁጥሩን (Transaction ID) ለ @AmharicSubsBot ይላኩ። ንግድ ባንክ ከሆነ ሲጠየቁ የከፈሉበትን ሂሳብ የመጨረሻ 4 ቁጥሮች ይላኩ።',
-        'ቁልፍ ይደርስዎታል → Settings › Activate',
+        'በቴሌብር ወይም በንግድ ባንክ (CBE) ይክፈሉ።',
+        'የክፍያውን ስክሪንሾት ለ @AmharicSubsBot ይላኩ — ወይም የግብይት ቁጥሩን ይጻፉ (ቴሌብር: CE12AB34CD ፣ ንግድ ባንክ: FT24123ABCDE)። ንግድ ባንክ ከሆነ botው ከጠየቀ የከፈሉበትን አካውንት የመጨረሻ 4 ቁጥሮች ይላኩ።',
+        'ቁልፍ (AS-XXXX-XXXX-XXXX) ይደርስዎታል → plugin ውስጥ Settings › Activate።',
       ],
-      exampleNote: 'ምሳሌ ብቻ ነው – የግል መረጃ ተደብቋል',
       telebirrLabel: 'ቴሌብር (Telebirr)',
       cbeLabel: 'ንግድ ባንክ (CBE)',
     },
     installHelp: {
       title: 'የመጫኛ እርዳታ',
-      tip: "Windows 'protected your PC' ካለ፦ More info › Run anyway ይጫኑ።",
-      steps:
-        'Premiere ን ይዝጉ → AmharicSubs_Setup.exe ን ይክፈቱ → Online ወይም Online + Offline ይምረጡ → Install → Finish',
-      updateNote:
-        'አዲስ version ሲወጣ ፕለጊኑ ራሱ ያሳውቅዎታል (Update now)።',
+      steps: [
+        'AmharicSubs_Setup.exe ን ያውርዱና ሁለት ጊዜ ይጫኑ (double-click)።',
+        'ሰማያዊ "Windows protected your PC" መስኮት ከመጣ አይደንግጡ — ፕሮግራሙ አዲስ ስለሆነ ብቻ ነው። "More info" ን ይጫኑ።',
+        'ከታች "Run anyway" ን ይጫኑ።',
+        'ጭነቱ ሲያልቅ "Finish" ን ይጫኑ፤ የአጠቃቀም መመሪያው ይከፈታል።',
+        'Premiere Pro ን ይክፈቱ → Window › Extensions › Amharic Subs።',
+      ],
+      img1Caption: '1️⃣ More info ን ይጫኑ',
+      img2Caption: '2️⃣ Run anyway ን ይጫኑ',
+      securityNote: 'ፋይሉን ከዚህ ድረ ገጽ ብቻ ያውርዱ። ከሌላ ሰው የተላከ exe አይክፈቱ።',
     },
     faq: {
       title: 'ተደጋጋሚ ጥያቄዎች',
       items: [
+        {
+          q: 'ቁልፉ መቼ ይደርሰኛል?',
+          a: 'ስክሪንሾቱን ወይም ቁጥሩን ከላኩ በኋላ በ2 ደቂቃ ውስጥ ሲስተሙ አረጋግጦ ይልክልዎታል።',
+        },
+        {
+          q: '"Windows protected your PC" ብሎ ከለከለኝ፤ ምን ላድርግ?',
+          a: '"More info" ን ከዚያ "Run anyway" ን ይጫኑ። ፕሮግራሙ አዲስ ስለሆነ Windows ገና አያውቀውም፤ ቫይረስ አይደለም።',
+        },
         {
           q: 'API key ምንድነው? ይከፈልበትን?',
           a: 'ነፃ ነው። በGmail ከ aistudio.google.com/apikey በ2 ደቂቃ ያገኙታል። Offline ሲጠቀሙ አያስፈልግም።',
@@ -139,6 +161,14 @@ export const T = {
         },
       ],
     },
+    credits: {
+      title: 'ምስጋና',
+      items: [
+        `Offline ሞዴል፦ Amharic-ASR-v1 በ SaarAI የተሰራ ነው (https://huggingface.co/SaarAI/Amharic-ASR-v1)፤ የተገነባው በ Ethio-ASR (https://huggingface.co/badrex/Ethio-ASR-amharic) ላይ ነው። ፈቃዱ CC BY 4.0 ነው (https://creativecommons.org/licenses/by/4.0/)።\nየተደረገ ለውጥ፦ የንግግር ሞዴሉ ብቻ ነው የምንጠቀመው፤ የKenLM የቋንቋ ሞዴሉ አልተካተተም። የሞዴሉ weights አልተቀየሩም።`,
+        'የመስመር ላይ ጽሑፍና ትርጉም በ Google Gemini ይሰራል።',
+        'Amharic Subs ከSaarAI ወይም ከEthio-ASR ቡድን ጋር ግንኙነት የለውም፤ እነሱም ይህን ፕለጊን አልደገፉትም። ለሞዴሉ ባለቤቶች ትልቅ ምስጋና ይገባቸዋል።',
+      ],
+    },
     finalBand: {
       title: 'ዛሬውኑ ይሞክሩ – 3 ቀን በነፃ',
       button: '⬇ ለ ዊንዶውስ(OS) አውርድ',
@@ -146,6 +176,7 @@ export const T = {
     footer: {
       buy: 'ይግዙ',
       help: 'እገዛ',
+      credits: 'ምስጋና',
       copy: '© 2026 Amharic Subs · by Abgeez',
       privacy: 'Privacy Policy',
       terms: 'Terms & Conditions',
@@ -167,7 +198,7 @@ export const T = {
       downloadBtn: '⬇ Download for Windows',
       buyBtn: 'Buy on Telegram',
       small:
-        'AmharicSubs_Setup.exe · 3.6 MB · Windows 10/11 · Premiere Pro 2022+ · 3 days free',
+        'Windows 10/11 · Premiere Pro 2022+ · 3 days free',
       phoneNote:
         'The plugin runs on a Windows computer – copy the link and open it on your PC.',
       copyLinkBtn: 'Copy Link',
@@ -222,6 +253,10 @@ export const T = {
           title: 'Gemini 2.5 Flash-Lite — fast, timing a bit less accurate',
           desc: 'For quick rough cuts.',
         },
+        {
+          title: 'SaarAI Amharic-ASR-v1 (2.5 GB) — Offline',
+          desc: 'No internet, no API key needed; runs 100% locally on your computer.',
+        },
       ],
     },
     pricing: {
@@ -236,24 +271,38 @@ export const T = {
     howToPay: {
       title: 'How to pay',
       steps: [
-        'Pay with telebirr or CBE',
-        'Send the Transaction ID to @AmharicSubsBot. For CBE, when asked, send the last 4 digits of the account you paid from.',
-        'You get a key → Settings › Activate',
+        'Pay with telebirr or CBE.',
+        'Send a screenshot of the payment to @AmharicSubsBot — or type the transaction number (telebirr: CE12AB34CD, CBE: FT24123ABCDE). For CBE, if the bot asks, send the last 4 digits of the account you paid from.',
+        'You get a key (AS-XXXX-XXXX-XXXX) → in the plugin open Settings › Activate.',
       ],
-      exampleNote: 'Examples only – personal details hidden',
       telebirrLabel: 'Telebirr',
       cbeLabel: 'CBE Bank',
     },
     installHelp: {
       title: 'Installation help',
-      tip: "If Windows says 'protected your PC': click More info › Run anyway.",
-      steps:
-        'Close Premiere → open AmharicSubs_Setup.exe → choose Online or Online + Offline → Install → Finish',
-      updateNote: 'When a new version is out, the plugin tells you (Update now).',
+      steps: [
+        'Download AmharicSubs_Setup.exe and double-click it.',
+        'If a blue "Windows protected your PC" window appears, don\'t worry — it shows only because the app is new. Click "More info".',
+        'Then click "Run anyway" at the bottom.',
+        'When the install finishes, click "Finish" — the how-to guide opens.',
+        'Open Premiere Pro → Window › Extensions › Amharic Subs.',
+      ],
+      img1Caption: '1️⃣ Click More info',
+      img2Caption: '2️⃣ Click Run anyway',
+      securityNote:
+        'Download the file only from this website. Never open an exe someone else sends you.',
     },
     faq: {
       title: 'Frequently asked questions',
       items: [
+        {
+          q: 'When do I get my key?',
+          a: 'Within 2 minutes after you send the screenshot or number the system can confirm automatically.',
+        },
+        {
+          q: 'Windows says "Windows protected your PC" — what do I do?',
+          a: 'Click "More info", then "Run anyway". Windows shows this because the app is new and not yet known to it; it is not a virus.',
+        },
         {
           q: 'What is the API key? Do I pay?',
           a: 'It is free. Get it in 2 minutes at aistudio.google.com/apikey with Gmail. Not needed for offline.',
@@ -276,6 +325,14 @@ export const T = {
         },
       ],
     },
+    credits: {
+      title: 'Credits',
+      items: [
+        `Offline model: Amharic-ASR-v1 by SaarAI (https://huggingface.co/SaarAI/Amharic-ASR-v1), built on Ethio-ASR (https://huggingface.co/badrex/Ethio-ASR-amharic). Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).\nChanges made: only the acoustic model is used; its KenLM language model is not included. The model weights are not changed.`,
+        'Online transcription and translation use Google Gemini.',
+        'Amharic Subs is not affiliated with or endorsed by SaarAI or the Ethio-ASR team. Many thanks to the model authors.',
+      ],
+    },
     finalBand: {
       title: 'Try it today – 3 days free',
       button: '⬇ Download for Windows',
@@ -283,6 +340,7 @@ export const T = {
     footer: {
       buy: 'Buy',
       help: 'Help',
+      credits: 'Credits',
       copy: '© 2026 Amharic Subs · by Abgeez',
       privacy: 'Privacy Policy',
       terms: 'Terms & Conditions',
