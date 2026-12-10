@@ -29,7 +29,7 @@ export const T = {
       downloadBtn: '⬇ ለ ዊንዶውስ(OS) አውርድ',
       buyBtn: 'በ ቴሌግራም ይግዙ',
       small:
-        'AmharicSubs_Setup.exe · 3.6 MB · Windows 10/11 · Premiere Pro 2023+ · 3 ቀን በነፃ',
+        'AmharicSubs_Setup.exe · 3.6 MB · Windows 10/11 · Premiere Pro 2022+ · 3 ቀን በነፃ',
       phoneNote:
         'ፕለጊኑ የሚሰራው በWindows ኮምፒውተር ላይ ነው – ሊንኩን ኮፒ አድርገው በኮምፒውተርዎ ይክፈቱ።',
       copyLinkBtn: 'ሊንክ ኮፒ አድርግ',
@@ -167,7 +167,7 @@ export const T = {
       downloadBtn: '⬇ Download for Windows',
       buyBtn: 'Buy on Telegram',
       small:
-        'AmharicSubs_Setup.exe · 3.6 MB · Windows 10/11 · Premiere Pro 2023+ · 3 days free',
+        'AmharicSubs_Setup.exe · 3.6 MB · Windows 10/11 · Premiere Pro 2022+ · 3 days free',
       phoneNote:
         'The plugin runs on a Windows computer – copy the link and open it on your PC.',
       copyLinkBtn: 'Copy Link',
