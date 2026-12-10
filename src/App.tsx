@@ -66,8 +66,40 @@ export default function App() {
     ASSET_URLS.panelSubtitles,
     ASSET_URLS.panelTranslate,
     ASSET_URLS.panelSilence,
-    ASSET_URLS.panelSettings,
   ];
+
+  const renderWithLinks = (text: string) => {
+    const parts = text.split(/(@AmharicSubsBot|@AmharicSubsSupportBot)/g);
+    return parts.map((part, i) => {
+      if (part === '@AmharicSubsBot') {
+        return (
+          <a
+            key={i}
+            href={BUY_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[#0a84ff] underline hover:opacity-80 font-medium"
+          >
+            {part}
+          </a>
+        );
+      }
+      if (part === '@AmharicSubsSupportBot') {
+        return (
+          <a
+            key={i}
+            href={SUPPORT_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[#0a84ff] underline hover:opacity-80 font-medium"
+          >
+            {part}
+          </a>
+        );
+      }
+      return part;
+    });
+  };
 
   return (
     <div className="min-h-screen flex flex-col justify-between bg-[#0f1012] text-[#f2f3f5] font-sans selection:bg-[#0a84ff] selection:text-white">
@@ -116,7 +148,6 @@ export default function App() {
           </nav>
 
           <div className="flex items-center gap-3">
-            {/* Language Toggle */}
             <button
               onClick={() => setLang(lang === 'am' ? 'en' : 'am')}
               className="px-2.5 py-1 rounded-lg bg-[#17181b] border border-[#2a2c31] text-xs font-semibold text-[#9aa0a9] hover:text-[#f2f3f5] hover:border-[#0a84ff] transition-all cursor-pointer"
@@ -124,7 +155,6 @@ export default function App() {
               {lang === 'am' ? 'EN' : 'አማ'}
             </button>
 
-            {/* Download Button */}
             <a
               href={DOWNLOAD_URL}
               download="AmharicSubs_Setup.exe"
@@ -189,25 +219,6 @@ export default function App() {
 
               <div className="space-y-2 pt-1">
                 <p className="text-xs text-[#9aa0a9]">{t.hero.small}</p>
-
-                <div className="p-3 rounded-[14px] bg-[#17181b] border border-[#2a2c31] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-                  <span className="text-xs text-[#9aa0a9]">
-                    {t.hero.phoneNote}
-                  </span>
-                  <button
-                    onClick={handleCopyLink}
-                    className="px-3 py-1.5 rounded-[10px] bg-[#2a2c31] hover:bg-[#0a84ff]/20 text-xs font-medium text-[#f2f3f5] inline-flex items-center gap-1.5 transition-colors cursor-pointer shrink-0"
-                  >
-                    {copiedLink ? (
-                      <Check className="w-3.5 h-3.5 text-emerald-400" />
-                    ) : (
-                      <Copy className="w-3.5 h-3.5" />
-                    )}
-                    <span>
-                      {copiedLink ? t.hero.linkCopied : t.hero.copyLinkBtn}
-                    </span>
-                  </button>
-                </div>
               </div>
             </div>
 
@@ -240,7 +251,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* 3. FEATURES (6 cards) */}
+        {/* 3. FEATURES */}
         <section
           id="features"
           className="py-20 px-6 border-t border-[#2a2c31] bg-[#0f1012]"
@@ -306,7 +317,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* 5. SCREENSHOTS GALLERY */}
+        {/* 5. SCREENSHOTS GALLERY (3 tabs: Subtitles, Translate, Silence) */}
         <section className="py-20 px-6 border-t border-[#2a2c31] bg-[#0f1012]">
           <div className="max-w-[1000px] mx-auto space-y-10">
             <div className="text-center max-w-xl mx-auto space-y-3">
@@ -437,7 +448,7 @@ export default function App() {
                     0{idx + 1}
                   </div>
                   <p className="text-xs sm:text-sm text-[#9aa0a9] leading-relaxed">
-                    {stepText}
+                    {renderWithLinks(stepText)}
                   </p>
                 </div>
               ))}
@@ -538,7 +549,7 @@ export default function App() {
                     </button>
                     {isOpen && (
                       <div className="px-6 pb-5 text-xs sm:text-sm text-[#9aa0a9] leading-relaxed border-t border-[#2a2c31]/50 pt-3">
-                        {item.a}
+                        {renderWithLinks(item.a)}
                       </div>
                     )}
                   </div>

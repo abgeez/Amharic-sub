@@ -10,7 +10,6 @@ export const ASSET_URLS = {
   panelSubtitles: '/assets/aistudio/panel_subtitles_2332e977.png',
   panelTranslate: '/assets/aistudio/panel_translate_ebf9860a.png',
   panelSilence: '/assets/aistudio/panel_silence_2038f118.png',
-  panelSettings: '/assets/aistudio/panel_settings_4d2ed281.png',
   payTelebirr: '/assets/aistudio/pay_example_telebirr__1__2851920e.png',
   payCbe: '/assets/aistudio/pay_example_cbe__1__02c10038.png',
 };
@@ -25,10 +24,10 @@ export const T = {
     },
     hero: {
       label: 'ለPremiere Pro · Windows',
-      title: 'የአማርኛ subtitle በደቂቃዎች',
-      text: 'ቪዲዮዎን AI ያዳምጣል፣ ይጽፋል፣ subtitle ን በቀጥታ timeline ላይ ያስቀምጣል። አማርኛ፣ Afaan Oromoo፣ ትግርኛ እና English።',
-      downloadBtn: '⬇ ለWindows አውርድ',
-      buyBtn: 'በTelegram ይግዙ',
+      title: 'የአማርኛ ሰብታይትል (Subtitle) በደቂቃዎች',
+      text: 'ይህ ፕለጊን አብሮ በተጫነለት አርቴፊሻል ኢንተለጀንስ (AI) አማካኝነት የቪዲዮውን ድምጽ አዳምጦ ወደ ጽሑፍ ይቀይራል። በአማርኛ፣ በአፋን ኦሮሞ፣ በትግርኛ እና በእንግሊዝኛ ቋንቋዎች ይሰራል።',
+      downloadBtn: '⬇ ለ ዊንዶውስ(OS) አውርድ',
+      buyBtn: 'በ ቴሌግራም ይግዙ',
       small:
         'AmharicSubs_Setup.exe · 3.6 MB · Windows 10/11 · Premiere Pro 2023+ · 3 ቀን በነፃ',
       phoneNote:
@@ -72,7 +71,7 @@ export const T = {
     },
     screenshots: {
       title: 'የፕለጊኑ ገጽታዎች',
-      captions: ['Subtitles', 'Translate', 'Silence', 'Settings'],
+      captions: ['Subtitles', 'Translate', 'Silence'],
     },
     models: {
       title: 'የሚደግፏቸው የAI ሞዴሎች',
@@ -85,11 +84,6 @@ export const T = {
           title: 'Gemini 2.5 Flash-Lite — ፈጣን፣ ሰዓቱ ግን ትንሽ ያንሳል',
           desc: 'ለፈጣን ዝግጅት።',
         },
-        {
-          title:
-            'Offline — ያለ ኢንተርኔት፣ API key አያስፈልገውም (Small 0.4 GB ወይም Best 2.5 GB)',
-          desc: 'ያለ ዋይፋይ ሙሉ በሙሉ በኮምፒውተርዎ ውስጥ ይሰራል።',
-        },
       ],
     },
     pricing: {
@@ -98,14 +92,14 @@ export const T = {
       per: 'አንዴ ብቻ ይከፍላሉ · ለአንድ ኮምፒውተር',
       list: 'ሁሉም ባህሪያት · Offline አማርኛ · ነፃ update · የTelegram እገዛ',
       badge: '3 ቀን በነፃ ይሞክሩ – ክፍያ አይጠየቅም',
-      button: 'በTelegram ይግዙ',
+      button: 'በ ቴሌግራም ይግዙ',
       small: 'በቴሌብር ወይም በንግድ ባንክ',
     },
     howToPay: {
       title: 'እንዴት እንደሚከፍሉ',
       steps: [
         'በቴሌብር ወይም በንግድ ባንክ ይክፈሉ',
-        'የክፍያ ቁጥሩን (Transaction ID) ለ@AmharicSubsBot ይላኩ። ንግድ ባንክ ከሆነ ሲጠየቁ የከፈሉበትን ሂሳብ የመጨረሻ 4 ቁጥሮች ይላኩ።',
+        'የክፍያ ቁጥሩን (Transaction ID) ለ @AmharicSubsBot ይላኩ። ንግድ ባንክ ከሆነ ሲጠየቁ የከፈሉበትን ሂሳብ የመጨረሻ 4 ቁጥሮች ይላኩ።',
         'ቁልፍ ይደርስዎታል → Settings › Activate',
       ],
       exampleNote: 'ምሳሌ ብቻ ነው – የግል መረጃ ተደብቋል',
@@ -147,7 +141,7 @@ export const T = {
     },
     finalBand: {
       title: 'ዛሬውኑ ይሞክሩ – 3 ቀን በነፃ',
-      button: '⬇ ለWindows አውርድ',
+      button: '⬇ ለ ዊንዶውስ(OS) አውርድ',
     },
     footer: {
       buy: 'ይግዙ',
@@ -215,7 +209,7 @@ export const T = {
     },
     screenshots: {
       title: 'Plugin screenshots',
-      captions: ['Subtitles', 'Translate', 'Silence', 'Settings'],
+      captions: ['Subtitles', 'Translate', 'Silence'],
     },
     models: {
       title: 'Supported AI Models',
@@ -227,10 +221,6 @@ export const T = {
         {
           title: 'Gemini 2.5 Flash-Lite — fast, timing a bit less accurate',
           desc: 'For quick rough cuts.',
-        },
-        {
-          title: 'Offline — no internet, no API key (Small 0.4 GB or Best 2.5 GB)',
-          desc: 'Runs 100% locally on your machine without Wi-Fi.',
         },
       ],
     },

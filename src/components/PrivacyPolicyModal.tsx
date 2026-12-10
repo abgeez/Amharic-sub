@@ -1,5 +1,6 @@
 import React from 'react';
 import { X, ShieldCheck } from 'lucide-react';
+import { BUY_URL, SUPPORT_URL } from '../config/waitlistConfig';
 
 interface PrivacyPolicyModalProps {
   isOpen: boolean;
@@ -13,6 +14,39 @@ export const PrivacyPolicyModal: React.FC<PrivacyPolicyModalProps> = ({
   lang,
 }) => {
   if (!isOpen) return null;
+
+  const renderWithLinks = (text: string) => {
+    const parts = text.split(/(@AmharicSubsBot|@AmharicSubsSupportBot)/g);
+    return parts.map((part, i) => {
+      if (part === '@AmharicSubsBot') {
+        return (
+          <a
+            key={i}
+            href={BUY_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[#0a84ff] underline hover:opacity-80 font-medium"
+          >
+            {part}
+          </a>
+        );
+      }
+      if (part === '@AmharicSubsSupportBot') {
+        return (
+          <a
+            key={i}
+            href={SUPPORT_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[#0a84ff] underline hover:opacity-80 font-medium"
+          >
+            {part}
+          </a>
+        );
+      }
+      return part;
+    });
+  };
 
   return (
     <div
@@ -56,15 +90,14 @@ export const PrivacyPolicyModal: React.FC<PrivacyPolicyModalProps> = ({
               <div className="space-y-1.5">
                 <h3 className="font-semibold text-[#f2f3f5]">2. ግዢ እና ፈቃድ (Purchases & Licensing)</h3>
                 <p>
-                  ክፍያዎች በቴሌብር እና በንግድ ባንክ (CBE) በኩል በ Telegram ቦት (@AmharicSubsBot) ይፈጸማሉ። 
-                  የግብይት ማረጋገጫዎች ለፈቃድ ቁልፍ (License Key) ማመንጫ ብቻ ያገለግላሉ።
+                  {renderWithLinks('ክፍያዎች በቴሌብር እና በንግድ ባንክ (CBE) በኩል በ Telegram ቦት (@AmharicSubsBot) ይፈጸማሉ። የግብይት ማረጋገጫዎች ለፈቃድ ቁልፍ (License Key) ማመንጫ ብቻ ያገለግላሉ።')}
                 </p>
               </div>
 
               <div className="space-y-1.5">
                 <h3 className="font-semibold text-[#f2f3f5]">3. የቴክኒክ ድጋፍ (Support)</h3>
                 <p>
-                  ለማንኛውም ጥያቄ ወይም እርዳታ በ Telegram support (@AmharicSubsSupportBot) ሊያገኙን ይችላሉ።
+                  {renderWithLinks('ለማንኛውም ጥያቄ ወይም እርዳታ በ Telegram support (@AmharicSubsSupportBot) ሊያገኙን ይችላሉ።')}
                 </p>
               </div>
             </>
@@ -81,15 +114,14 @@ export const PrivacyPolicyModal: React.FC<PrivacyPolicyModalProps> = ({
               <div className="space-y-1.5">
                 <h3 className="font-semibold text-[#f2f3f5]">2. Purchases & Licensing</h3>
                 <p>
-                  Purchases are processed via Telebirr and CBE through our official Telegram bot (@AmharicSubsBot). 
-                  Transaction references are used solely for generating and verifying your plugin license key.
+                  {renderWithLinks('Purchases are processed via Telebirr and CBE through our official Telegram bot (@AmharicSubsBot). Transaction references are used solely for generating and verifying your plugin license key.')}
                 </p>
               </div>
 
               <div className="space-y-1.5">
                 <h3 className="font-semibold text-[#f2f3f5]">3. Technical Support</h3>
                 <p>
-                  For assistance or inquiries, you can reach out anytime via Telegram support (@AmharicSubsSupportBot).
+                  {renderWithLinks('For assistance or inquiries, you can reach out anytime via Telegram support (@AmharicSubsSupportBot).')}
                 </p>
               </div>
             </>
