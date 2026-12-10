@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="am" class="scroll-smooth dark">
+<html lang="am" class="scroll-smooth dark" style="background-color: #0f1012; color: #f2f3f5;">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -123,6 +123,48 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Noto+Sans+Ethiopic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+    
+    <style>
+      /* Critical immediate dark background to prevent white screen flash */
+      html, body {
+        background-color: #0f1012 !important;
+        color: #f2f3f5 !important;
+        margin: 0;
+        padding: 0;
+      }
+      /* Visually hide raw pre-rendered SEO text so human users never see a flash of unstyled content */
+      .seo-prerender {
+        position: absolute !important;
+        width: 1px !important;
+        height: 1px !important;
+        padding: 0 !important;
+        margin: -1px !important;
+        overflow: hidden !important;
+        clip: rect(0, 0, 0, 0) !important;
+        white-space: normal !important;
+        border: 0 !important;
+      }
+      /* Clean dark loader before React mounts */
+      .app-preloader {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #0f1012;
+      }
+      .app-preloader-spin {
+        width: 28px;
+        height: 28px;
+        border: 2px solid rgba(255, 255, 255, 0.08);
+        border-top-color: #0a84ff;
+        border-radius: 50%;
+        animation: app-spin 0.6s linear infinite;
+      }
+      @keyframes app-spin {
+        to { transform: rotate(360deg); }
+      }
+    </style>
+
     <script>
       (function () {
         try {
@@ -159,10 +201,14 @@
       })();
     </script>
   </head>
-  <body class="bg-[#0f1012] text-[#f2f3f5] antialiased selection:bg-[#0a84ff] selection:text-white">
+  <body style="background-color: #0f1012; color: #f2f3f5; margin: 0;" class="bg-[#0f1012] text-[#f2f3f5] antialiased selection:bg-[#0a84ff] selection:text-white">
     <div id="root">
-      <main>
-        <h1>Amharic Subs – AI Amharic subtitles plugin for Adobe Premiere Pro</h1>
+      <div class="app-preloader">
+        <div class="app-preloader-spin"></div>
+      </div>
+      <div class="seo-prerender">
+        <main>
+          <h1>Amharic Subs – AI Amharic subtitles plugin for Adobe Premiere Pro</h1>
         <p>Amharic Subs is a Premiere Pro panel (Windows, Premiere Pro 2022+) that listens to your video with AI and creates Amharic captions directly on the timeline. It also translates subtitles between Amharic, Afaan Oromoo, Tigrinya and English, removes silences, and has an offline Amharic mode (SaarAI Amharic-ASR-v1) that works without internet.</p>
         
         <h2>Features / ምን ይሰራል?</h2>
@@ -238,6 +284,7 @@
           <p><a href="https://t.me/AmharicSubsSupportBot">@AmharicSubsSupportBot</a> ን ያናግሩ፤ ቁልፍዎን እናዛውራለን።</p>
         </section>
       </main>
+      </div>
     </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
