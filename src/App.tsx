@@ -25,6 +25,24 @@ import {
   T,
 } from './config/waitlistConfig';
 
+import { PrivacyPolicyModal } from './components/PrivacyPolicyModal';
+import { TermsModal } from './components/TermsModal';
+import { CookieBanner } from './components/CookieBanner';
+import { Analytics } from '@vercel/analytics/react';
+
+declare global {
+  interface Window {
+    gtag?: (...args: unknown[]) => void;
+    dataLayer?: unknown[];
+  }
+}
+
+const trackEvent = (eventName: string) => {
+  if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
+    window.gtag('event', eventName);
+  }
+};
+
 const TelegramIcon = ({ className = 'w-5 h-5' }: { className?: string }) => (
   <svg
     viewBox="0 0 24 24"
@@ -35,9 +53,6 @@ const TelegramIcon = ({ className = 'w-5 h-5' }: { className?: string }) => (
     <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
   </svg>
 );
-import { PrivacyPolicyModal } from './components/PrivacyPolicyModal';
-import { TermsModal } from './components/TermsModal';
-import { CookieBanner } from './components/CookieBanner';
 
 export default function App() {
   const [lang, setLang] = useState<'am' | 'en'>(() => {
@@ -63,6 +78,7 @@ export default function App() {
   const t = T[lang];
 
   const handleDownloadClick = (_e: React.MouseEvent<HTMLAnchorElement>) => {
+    trackEvent('download_zip');
     setToastMessage(t.toast);
     setTimeout(() => {
       setToastMessage(null);
@@ -70,6 +86,7 @@ export default function App() {
   };
 
   const handleCopyZipPassword = () => {
+    trackEvent('copy_password');
     navigator.clipboard.writeText(ZIP_PASSWORD);
     setCopiedZipPassword(true);
     setTimeout(() => {
@@ -292,6 +309,7 @@ export default function App() {
                     href={TELEGRAM_CHANNEL_URL}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => trackEvent('telegram_exe')}
                     className="px-6 py-3.5 rounded-[10px] bg-transparent hover:bg-[#17181b] border border-[#2a2c31] hover:border-[#0a84ff]/60 text-[#f2f3f5] font-semibold text-sm sm:text-base inline-flex items-center justify-center gap-2.5 transition-all cursor-pointer"
                   >
                     <TelegramIcon className="w-5 h-5 text-[#0a84ff]" />
@@ -304,6 +322,7 @@ export default function App() {
                     href={BUY_URL}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => trackEvent('buy_telegram')}
                     className="w-full sm:w-auto px-6 py-3.5 rounded-[10px] bg-[#17181b] hover:bg-[#2a2c31] border border-[#2a2c31] text-[#f2f3f5] font-semibold text-sm sm:text-base inline-flex items-center justify-center gap-2.5 transition-all cursor-pointer"
                   >
                     <span>{t.hero.buyBtn}</span>
@@ -554,6 +573,7 @@ export default function App() {
                   href={BUY_URL}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackEvent('buy_telegram')}
                   className="w-full py-4 rounded-[10px] bg-[#0a84ff] hover:bg-[#0a84ff]/90 text-white font-bold text-base flex items-center justify-center gap-2 transition-all shadow-[0_0_25px_rgba(10,132,255,0.4)] cursor-pointer"
                 >
                   <span>{t.pricing.button}</span>
@@ -797,6 +817,7 @@ export default function App() {
                   href={TELEGRAM_CHANNEL_URL}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackEvent('telegram_exe')}
                   className="px-8 py-4 rounded-[10px] bg-transparent hover:bg-[#17181b] border border-[#2a2c31] hover:border-[#0a84ff]/60 text-[#f2f3f5] font-semibold text-base inline-flex items-center justify-center gap-2.5 transition-all cursor-pointer"
                 >
                   <TelegramIcon className="w-5 h-5 text-[#0a84ff]" />
@@ -809,6 +830,7 @@ export default function App() {
                   href={BUY_URL}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackEvent('buy_telegram')}
                   className="w-full sm:w-auto px-8 py-4 rounded-[10px] bg-[#17181b] hover:bg-[#2a2c31] border border-[#2a2c31] text-[#f2f3f5] font-semibold text-base inline-flex items-center justify-center gap-2 transition-all cursor-pointer"
                 >
                   <span>{t.hero.buyBtn}</span>
@@ -913,6 +935,7 @@ export default function App() {
         lang={lang}
       />
       <CookieBanner lang={lang} />
+      <Analytics />
     </div>
   );
 }
