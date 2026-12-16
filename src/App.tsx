@@ -2,18 +2,20 @@ import React, { useState, useEffect } from 'react';
 import {
   Download,
   Sparkles,
-  Clock,
   Languages,
   Scissors,
   Cpu,
   Sliders,
   Settings,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   CheckCircle,
   Copy,
   Check,
   ShieldAlert,
   ExternalLink,
+  X,
 } from 'lucide-react';
 import {
   DOWNLOAD_URL,
@@ -74,6 +76,11 @@ export default function App() {
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [copiedZipPassword, setCopiedZipPassword] = useState(false);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
+  const [activePanelIndex, setActivePanelIndex] = useState(0);
+  const [lightboxImage, setLightboxImage] = useState<{
+    url: string;
+    title: string;
+  } | null>(null);
 
   const t = T[lang];
 
@@ -98,22 +105,30 @@ export default function App() {
     {
       title: t.screenshots.captions[0] || 'Subtitles',
       url: ASSET_URLS.panelSubtitles,
-      fallback: ASSET_URLS.panelSubtitlesFallback,
     },
     {
-      title: t.screenshots.captions[1] || 'Translate',
+      title: t.screenshots.captions[1] || 'ጽሑፍ ማረሚያ',
+      url: ASSET_URLS.panelCheckFix,
+    },
+    {
+      title: t.screenshots.captions[2] || 'Caption style',
+      url: ASSET_URLS.panelCaptionStyle,
+    },
+    {
+      title: t.screenshots.captions[3] || 'Design style',
+      url: ASSET_URLS.panelDesignStyle,
+    },
+    {
+      title: t.screenshots.captions[4] || 'Translate',
       url: ASSET_URLS.panelTranslate,
-      fallback: ASSET_URLS.panelTranslateFallback,
     },
     {
-      title: t.screenshots.captions[2] || 'Silence',
+      title: t.screenshots.captions[5] || 'Silence',
       url: ASSET_URLS.panelSilence,
-      fallback: ASSET_URLS.panelSilenceFallback,
     },
     {
-      title: t.screenshots.captions[3] || 'Settings',
+      title: t.screenshots.captions[6] || 'Settings',
       url: ASSET_URLS.panelSettings,
-      fallback: ASSET_URLS.panelSettingsFallback,
     },
   ];
 
@@ -349,17 +364,13 @@ export default function App() {
                       <span className="w-2.5 h-2.5 rounded-full bg-[#2a2c31]" />
                     </div>
                     <span>Amharic Subs</span>
-                    <span className="text-[#0a84ff] font-mono">v1.0.1</span>
+                    <span className="text-[#0a84ff] font-mono">v1.3.0</span>
                   </div>
 
                   <div className="rounded-[10px] overflow-hidden bg-[#0f1012] border border-[#2a2c31] flex items-center justify-center">
                     <img
                       src={ASSET_URLS.panelSubtitles}
-                      onError={(e) => {
-                        (e.target as HTMLImageElement).src =
-                          ASSET_URLS.panelSubtitlesFallback;
-                      }}
-                      alt="Amharic Subs panel subtitles"
+                      alt="Amharic Subs v1.3.0 panel"
                       className="w-full max-w-[360px] max-h-[500px] object-contain block"
                     />
                   </div>
@@ -369,7 +380,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* 3. FEATURES (7 Items for v1.0.1) */}
+        {/* 3. FEATURES (7 Items for v1.3.0) */}
         <section
           id="features"
           className="py-20 px-6 border-t border-[#2a2c31] bg-[#0f1012]"
@@ -411,6 +422,36 @@ export default function App() {
           </div>
         </section>
 
+        {/* NEW IN v1.3.0 */}
+        <section
+          id="whats-new"
+          className="py-20 px-6 border-t border-[#2a2c31] bg-[#17181b]/30"
+        >
+          <div className="max-w-[1200px] mx-auto space-y-10">
+            <div className="text-center max-w-xl mx-auto space-y-3">
+              <h2 className="text-2xl sm:text-3xl font-bold font-display text-[#f2f3f5]">
+                {t.whatsNew.title}
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              {t.whatsNew.items.map((item, idx) => (
+                <div
+                  key={idx}
+                  className="p-5 rounded-[14px] bg-[#17181b] border border-[#2a2c31] hover:border-[#0a84ff]/50 transition-all flex items-start gap-3.5"
+                >
+                  <span className="text-xl leading-none shrink-0 mt-0.5">
+                    {item.emoji}
+                  </span>
+                  <p className="text-xs sm:text-sm text-[#f2f3f5] font-medium leading-relaxed">
+                    {item.text}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* 4. HOW IT WORKS (4 steps + settings tip) */}
         <section className="py-20 px-6 border-t border-[#2a2c31] bg-[#17181b]/40">
           <div className="max-w-[1200px] mx-auto space-y-10">
@@ -445,7 +486,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* 5. SCREENSHOTS GALLERY (4 panels: Subtitles, Translate, Silence, Settings - side-by-side desktop, swipeable mobile) */}
+        {/* 5. SCREENSHOTS GALLERY (7 v1.3.0 panels with tabs + slider) */}
         <section className="py-20 px-6 border-t border-[#2a2c31] bg-[#0f1012]">
           <div className="max-w-[1200px] mx-auto space-y-8">
             <div className="text-center max-w-xl mx-auto space-y-3">
@@ -454,12 +495,13 @@ export default function App() {
               </h2>
             </div>
 
-            {/* Quick jump tabs for mobile */}
-            <div className="flex md:hidden items-center justify-center gap-2 flex-wrap">
+            {/* Interactive tabs for all 7 panels */}
+            <div className="flex items-center justify-center gap-2 flex-wrap">
               {screenshotList.map((item, idx) => (
                 <button
                   key={idx}
                   onClick={() => {
+                    setActivePanelIndex(idx);
                     const el = document.getElementById(`screenshot-${idx}`);
                     el?.scrollIntoView({
                       behavior: 'smooth',
@@ -467,66 +509,120 @@ export default function App() {
                       inline: 'center',
                     });
                   }}
-                  className="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#17181b] border border-[#2a2c31] text-[#9aa0a9] hover:text-[#f2f3f5] hover:border-[#0a84ff] cursor-pointer"
+                  className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer ${
+                    activePanelIndex === idx
+                      ? 'bg-[#0a84ff] text-white shadow-[0_0_15px_rgba(10,132,255,0.4)]'
+                      : 'bg-[#17181b] border border-[#2a2c31] text-[#9aa0a9] hover:text-[#f2f3f5] hover:border-[#0a84ff]'
+                  }`}
                 >
                   {idx + 1}. {item.title}
                 </button>
               ))}
             </div>
 
-            {/* Screenshots grid: side-by-side on desktop (4 cols), swipeable horizontal carousel on mobile */}
-            <div className="flex overflow-x-auto snap-x snap-mandatory gap-5 pb-6 pt-2 scrollbar-none md:grid md:grid-cols-4 md:gap-5 md:overflow-visible">
+            {/* Active Panel Showcase Slider */}
+            <div className="flex items-center justify-center gap-3 sm:gap-6">
+              <button
+                type="button"
+                aria-label="Previous panel screenshot"
+                onClick={() =>
+                  setActivePanelIndex((prev) =>
+                    prev === 0 ? screenshotList.length - 1 : prev - 1
+                  )
+                }
+                className="p-2.5 rounded-full bg-[#17181b] border border-[#2a2c31] text-[#9aa0a9] hover:text-[#f2f3f5] hover:border-[#0a84ff] transition-all cursor-pointer shrink-0"
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+
+              <div
+                onClick={() => setLightboxImage(screenshotList[activePanelIndex])}
+                className="w-full max-w-[360px] rounded-[14px] bg-[#17181b] border border-[#2a2c31] hover:border-[#0a84ff]/50 p-3 shadow-2xl transition-all cursor-zoom-in"
+              >
+                <div className="px-2 py-1.5 flex items-center justify-between border-b border-[#2a2c31] mb-2.5 text-[11px] font-medium text-[#9aa0a9]">
+                  <div className="flex items-center gap-1">
+                    <span className="w-2 h-2 rounded-full bg-[#2a2c31]" />
+                    <span className="w-2 h-2 rounded-full bg-[#2a2c31]" />
+                    <span className="w-2 h-2 rounded-full bg-[#2a2c31]" />
+                  </div>
+                  <span className="truncate">
+                    {screenshotList[activePanelIndex].title}
+                  </span>
+                  <span className="text-[#0a84ff] font-mono text-[10px]">
+                    v1.3.0
+                  </span>
+                </div>
+
+                <div className="rounded-[10px] overflow-hidden bg-[#0f1012] border border-[#2a2c31] flex items-center justify-center p-1 min-h-[420px]">
+                  <img
+                    src={screenshotList[activePanelIndex].url}
+                    alt={screenshotList[activePanelIndex].title}
+                    className="w-full h-auto max-h-[600px] object-contain block rounded"
+                  />
+                </div>
+
+                <div className="pt-3 text-center">
+                  <p className="text-xs sm:text-sm font-semibold text-[#f2f3f5] font-display">
+                    {activePanelIndex + 1}. {screenshotList[activePanelIndex].title}
+                  </p>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                aria-label="Next panel screenshot"
+                onClick={() =>
+                  setActivePanelIndex((prev) =>
+                    prev === screenshotList.length - 1 ? 0 : prev + 1
+                  )
+                }
+                className="p-2.5 rounded-full bg-[#17181b] border border-[#2a2c31] text-[#9aa0a9] hover:text-[#f2f3f5] hover:border-[#0a84ff] transition-all cursor-pointer shrink-0"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Thumbnail strip for quick visual overview */}
+            <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 pt-2 scrollbar-none justify-start lg:justify-center">
               {screenshotList.map((item, idx) => (
-                <div
+                <button
                   id={`screenshot-${idx}`}
                   key={idx}
-                  className="shrink-0 w-[82vw] max-w-[310px] snap-center md:w-full md:max-w-none rounded-[14px] bg-[#17181b] border border-[#2a2c31] p-3 shadow-2xl flex flex-col justify-between transition-all hover:border-[#0a84ff]/40"
+                  type="button"
+                  onClick={() => setActivePanelIndex(idx)}
+                  className={`shrink-0 w-[125px] snap-center rounded-[10px] bg-[#17181b] border p-2 transition-all cursor-pointer text-center space-y-1.5 ${
+                    activePanelIndex === idx
+                      ? 'border-[#0a84ff] shadow-[0_0_15px_rgba(10,132,255,0.25)]'
+                      : 'border-[#2a2c31] opacity-70 hover:opacity-100'
+                  }`}
                 >
-                  <div className="px-2 py-1.5 flex items-center justify-between border-b border-[#2a2c31] mb-2.5 text-[11px] font-medium text-[#9aa0a9]">
-                    <div className="flex items-center gap-1">
-                      <span className="w-2 h-2 rounded-full bg-[#2a2c31]" />
-                      <span className="w-2 h-2 rounded-full bg-[#2a2c31]" />
-                      <span className="w-2 h-2 rounded-full bg-[#2a2c31]" />
-                    </div>
-                    <span className="truncate">{item.title}</span>
-                    <span className="text-[#0a84ff] font-mono text-[10px]">
-                      v1.0.1
-                    </span>
-                  </div>
-
-                  <div className="rounded-[10px] overflow-hidden bg-[#0f1012] border border-[#2a2c31] flex items-center justify-center p-1 min-h-[380px]">
+                  <div className="rounded-[6px] overflow-hidden bg-[#0f1012] border border-[#2a2c31] h-[160px] flex items-center justify-center p-0.5">
                     <img
                       src={item.url}
-                      onError={(e) => {
-                        (e.target as HTMLImageElement).src = item.fallback;
-                      }}
                       alt={item.title}
                       loading="lazy"
-                      className="w-full h-auto max-h-[580px] object-contain block rounded"
+                      className="w-full h-full object-contain block"
                     />
                   </div>
-
-                  <div className="pt-3 text-center">
-                    <p className="text-xs sm:text-sm font-semibold text-[#f2f3f5] font-display">
-                      {idx + 1}. {item.title}
-                    </p>
-                  </div>
-                </div>
+                  <p className="text-[11px] font-medium text-[#f2f3f5] truncate">
+                    {idx + 1}. {item.title}
+                  </p>
+                </button>
               ))}
             </div>
           </div>
         </section>
 
-        {/* 6. MODELS */}
+        {/* 6. MODELS (4 Modes) */}
         <section className="py-20 px-6 border-t border-[#2a2c31] bg-[#17181b]/30">
-          <div className="max-w-[1000px] mx-auto space-y-10">
+          <div className="max-w-[1200px] mx-auto space-y-10">
             <div className="text-center max-w-xl mx-auto space-y-3">
               <h2 className="text-2xl sm:text-3xl font-bold font-display text-[#f2f3f5]">
                 {t.models.title}
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {t.models.items.map((m, idx) => (
                 <div
                   key={idx}
@@ -936,6 +1032,41 @@ export default function App() {
       />
       <CookieBanner lang={lang} />
       <Analytics />
+
+      {lightboxImage && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          onClick={() => setLightboxImage(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-sm cursor-zoom-out"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative max-w-lg w-full rounded-2xl bg-[#17181b] border border-[#2a2c31] p-4 shadow-2xl space-y-3 cursor-default"
+          >
+            <div className="flex items-center justify-between gap-4 border-b border-[#2a2c31] pb-2.5">
+              <span className="text-sm font-semibold text-[#f2f3f5] font-display">
+                {lightboxImage.title}
+              </span>
+              <button
+                type="button"
+                aria-label="Close preview"
+                onClick={() => setLightboxImage(null)}
+                className="w-8 h-8 rounded-lg border border-[#2a2c31] bg-[#0f1012] text-[#f2f3f5] hover:bg-[#2a2c31] inline-flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="rounded-xl overflow-hidden bg-[#0f1012] border border-[#2a2c31] flex items-center justify-center p-2">
+              <img
+                src={lightboxImage.url}
+                alt={lightboxImage.title}
+                className="max-h-[75vh] w-auto object-contain block"
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

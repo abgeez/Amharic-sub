@@ -9,18 +9,13 @@ export const ZIP_PASSWORD = 'Amharicsubs';
 export const ASSET_URLS = {
   logo: '/assets/aistudio/logo_2048__1__59e6870e.png',
   favicon: '/assets/aistudio/AmharicSubs_icon_512__1__c81deb62.png',
-  panelSubtitles:
-    'https://pub-a557fbd8062e4b4ea0a94914d8ac9862.r2.dev/panel_subtitles.png?v=101',
-  panelSubtitlesFallback: '/assets/aistudio/panel_subtitles__1__e974f9e8.png',
-  panelTranslate:
-    'https://pub-a557fbd8062e4b4ea0a94914d8ac9862.r2.dev/panel_translate.png?v=101',
-  panelTranslateFallback: '/assets/aistudio/panel_translate__1__793ace50.png',
-  panelSilence:
-    'https://pub-a557fbd8062e4b4ea0a94914d8ac9862.r2.dev/panel_silence.png?v=101',
-  panelSilenceFallback: '/assets/aistudio/panel_silence__1__e9ae6717.png',
-  panelSettings:
-    'https://pub-a557fbd8062e4b4ea0a94914d8ac9862.r2.dev/panel_settings.png?v=101',
-  panelSettingsFallback: '/assets/aistudio/panel_settings__1__a0d90365.png',
+  panelSubtitles: '/assets/aistudio/1_subtitles_v1.3.0_b1df2737.png',
+  panelCheckFix: '/assets/aistudio/2_check_and_fix_v1.3.0_78fe2bfc.png',
+  panelCaptionStyle: '/assets/aistudio/3_caption_style_v1.3.0_28abf0d0.png',
+  panelDesignStyle: '/assets/aistudio/4_design_style_v1.3.0_df205621.png',
+  panelTranslate: '/assets/aistudio/5_translate_v1.3.0_55821861.png',
+  panelSilence: '/assets/aistudio/6_silence_v1.3.0_16567508.png',
+  panelSettings: '/assets/aistudio/7_settings_v1.3.0_0aab75a9.png',
   payTelebirr: '/assets/aistudio/pay_example_telebirr__1__2851920e.png',
   payCbe: '/assets/aistudio/pay_example_cbe__1__02c10038.png',
   smartscreen1:
@@ -50,7 +45,7 @@ export const T = {
       copiedBtn: 'Copied ✓',
       buyBtn: 'በቴሌግራም ይግዙ',
       small:
-        'Windows 10/11 · Premiere Pro 2022+ · 3 ቀን በነፃ',
+        'Windows 10/11 · Premiere Pro 2021+ · 3 ቀን በነፃ',
       phoneNote:
         'ፕለጊኑ የሚሰራው በWindows ኮምፒውተር ላይ ነው – ሊንኩን ኮፒ አድርገው በኮምፒውተርዎ ይክፈቱ።',
       copyLinkBtn: 'ሊንክ ኮፒ አድርግ',
@@ -58,20 +53,20 @@ export const T = {
     },
     features: [
       {
-        title: 'ሦስት ሁነታ',
-        desc: 'Best (ምርጥ ሰዓት፣ በኢንተርኔት)፣ Low (ፈጣን፣ በኢንተርኔት)፣ Offline (ያለ ኢንተርኔት፣ አማርኛ ብቻ)',
+        title: 'አራት ሁነታ',
+        desc: 'T1 · Best (Gemini Transcribe 1)፣ 3.5 · Good፣ 2.5 · Low Q (በኢንተርኔት)፣ Offline (አማርኛ እና English፣ ያለ ኢንተርኔት)',
       },
       {
         title: '4 ቋንቋ በአንድ ጠቅታ',
-        desc: 'አማርኛ፣ English፣ Afaan Oromoo፣ ትግርኛ',
+        desc: 'አማርኛ እና English፦ በኢንተርኔትና ያለ ኢንተርኔት · Afaan Oromoo እና ትግርኛ፦ በኢንተርኔት ብቻ',
       },
       {
         title: 'ቀጥታ ወደ Timeline',
-        desc: 'በአንድ ቁልፍ subtitle ይሰራል፤ "Add captions to the timeline" ብለው በቀጥታ ወደ Premiere',
+        desc: 'በአንድ ቁልፍ subtitle ይሰራል፤ 32 አኒሜሽን ዲዛይኖችን መርጠው በቀጥታ ወደ Premiere timeline ያስገቡ',
       },
       {
-        title: 'Caption style',
-        desc: 'የጽሑፍ ርዝመትና የመስመር ብዛት (1 ወይም 2) በ "Caption style"',
+        title: 'Caption & Design style',
+        desc: 'የጽሑፍ ርዝመት፣ የመስመር ብዛት (1 ወይም 2)፣ ፎንት፣ ቀለም እና ቦታ በቀጥታ ፕሪቪው ያስተካክሉ',
       },
       {
         title: 'ትርጉም',
@@ -83,37 +78,86 @@ export const T = {
       },
       {
         title: 'ቀላል Settings',
-        desc: 'License፣ API key፣ Offline ሞዴል',
+        desc: 'License፣ API key፣ Offline ሞዴሎች (አማርኛ እና English)',
       },
     ],
+    whatsNew: {
+      title: 'አዲስ በ v1.3.0',
+      items: [
+        {
+          emoji: '🎬',
+          text: '32 አኒሜሽን ካፕሽን ዲዛይኖች (ቃል በቃል የሚደምቁ)',
+        },
+        {
+          emoji: '✂️',
+          text: 'የተመረጠውን ክፍል ብቻ (In → Out) subtitle ማድረግ',
+        },
+        {
+          emoji: '📺',
+          text: 'ቀጥታ ፕሪቪው — ለቁመታዊ (Reels/TikTok) እና ለአግድም ቪዲዮ',
+        },
+        {
+          emoji: '🔤',
+          text: 'ለሚነገረው ቃል የተለየ ፎንት (Premiere 2025+)',
+        },
+        {
+          emoji: '🔄',
+          text: 'ኢንተርኔት ወይም መብራት ቢቋረጥ ከቆመበት ይቀጥላል',
+        },
+        {
+          emoji: '🔔',
+          text: 'ሥራው ሲያልቅ ለስላሳ ድምፅ',
+        },
+        {
+          emoji: '⌨️',
+          text: 'ቃላትን ሲያርሙ አማርኛ ወዲያውኑ ይታያል',
+        },
+        {
+          emoji: '🛠',
+          text: 'አዲስ installer እና ብዙ ማስተካከያዎች',
+        },
+      ],
+    },
     howItWorks: {
       title: 'እንዴት እንደሚሰራ',
       steps: [
         'Premiere → Window › Extensions › Amharic Subs',
         'ሁነታና ቋንቋ ይምረጡ',
         '"Generate subtitles" ይጫኑ',
-        '"Add captions to the timeline" ይጫኑ',
+        'Design ይምረጡ (ወይም None) → captions ን ወደ timeline ያስገቡ',
       ],
       settingsTip: 'Settings በፓነሉ ላይኛው ቀኝ በኩል ያለው ⚙ ምልክት ነው።',
     },
     screenshots: {
       title: 'የፕለጊኑ ገጽታዎች',
-      captions: ['Subtitles', 'Translate', 'Silence', 'Settings'],
+      captions: [
+        'Subtitles',
+        'ጽሑፍ ማረሚያ',
+        'Caption style',
+        'Design style',
+        'Translate',
+        'Silence',
+        'Settings',
+      ],
     },
     models: {
-      title: 'ሦስቱ ሁነታዎች (Three Modes)',
+      title: 'አራቱ ሁነታዎች (Four Modes)',
       items: [
         {
-          title: 'Best — ምርጥ ሰዓት (በኢንተርኔት)',
-          desc: 'ለተሻለ የሰዓት ግጥምና ጥራት፤ ኢንተርኔት ያስፈልገዋል።',
+          title: 'T1 · Best',
+          desc: 'በጣም ትክክለኛ (አዲሱ Gemini Transcribe 1፣ በኢንተርኔት)',
         },
         {
-          title: 'Low — ፈጣን (በኢንተርኔት)',
-          desc: 'በጣም ፈጣን የሆነ ዝግጅት፤ ኢንተርኔት ያስፈልገዋል።',
+          title: '3.5 · Good',
+          desc: 'ትክክለኛ፣ ጥሩ ሰዓት (በኢንተርኔት)',
         },
         {
-          title: 'Offline — ያለ ኢንተርኔት (አማርኛ ብቻ)',
-          desc: 'ያለ ዋይፋይና ያለ API key በ SaarAI Amharic-ASR-v1 (2.5 GB) በኮምፒውተርዎ ላይ ይሰራል (አማርኛ ብቻ)።',
+          title: '2.5 · Low Q',
+          desc: 'ፈጣን፣ ዝቅተኛ ጥራት (በኢንተርኔት)',
+        },
+        {
+          title: 'Offline',
+          desc: 'ያለ ኢንተርኔትና ያለ API key (አማርኛ እና እንግሊዝኛ)። የአማርኛ ሞዴል፦ Small 0.6 GB ወይም Large 2.5 GB (SaarAI Amharic-ASR-v1)፤ English፦ 0.25 GB።',
         },
       ],
     },
@@ -121,7 +165,7 @@ export const T = {
       title: 'የአንድ ጊዜ ክፍያ',
       price: '400 ብር',
       per: 'አንዴ ብቻ ይከፍላሉ · ለአንድ ኮምፒውተር',
-      list: 'ሁሉም ባህሪያት · Offline አማርኛ · ነፃ update · የTelegram እገዛ',
+      list: 'ሁሉም ባህሪያት · Offline አማርኛ እና English · 32 ዲዛይኖች · ነፃ update · የTelegram እገዛ',
       badge: '3 ቀን በነፃ ይሞክሩ – ክፍያ አይጠየቅም',
       button: 'በ ቴሌግራም ይግዙ',
       small: 'በቴሌብር ወይም በንግድ ባንክ',
@@ -164,6 +208,14 @@ export const T = {
           a: 'Amharicsubs (የመጀመሪያው A ትልቅ ፊደል ነው)።',
         },
         {
+          q: 'ኢንተርኔት ቢቋረጥ ምን ይሆናል?',
+          a: 'እንደገና Generate ይጫኑ፤ የተጠናቀቁት ክፍሎች ተቀምጠዋል፣ የቀረው ብቻ ይሰራል።',
+        },
+        {
+          q: "Install ላይ 'No module named pip' ቢለኝ?",
+          a: 'አዲሱን setup ያውርዱና Try again ይጫኑ፤ ካልሆነ @AmharicSubsSupportBot ን ያናግሩ።',
+        },
+        {
           q: '"Windows protected your PC" ብሎ ከለከለኝ፤ ምን ላድርግ?',
           a: '"More info" ን ከዚያ "Run anyway" ን ይጫኑ። ፕሮግራሙ አዲስ ስለሆነ Windows ገና አያውቀውም፤ ቫይረስ አይደለም።',
         },
@@ -192,9 +244,9 @@ export const T = {
     credits: {
       title: 'ምስጋና',
       items: [
-        `Offline ሞዴል፦ Amharic-ASR-v1 በ SaarAI የተሰራ ነው (https://huggingface.co/SaarAI/Amharic-ASR-v1)፤ የተገነባው በ Ethio-ASR (https://huggingface.co/badrex/Ethio-ASR-amharic) ላይ ነው። ፈቃዱ CC BY 4.0 ነው (https://creativecommons.org/licenses/by/4.0/)።\nየተደረገ ለውጥ፦ የንግግር ሞዴሉ ብቻ ነው የምንጠቀመው፤ የKenLM የቋንቋ ሞዴሉ አልተካተተም። የሞዴሉ weights አልተቀየሩም።`,
+        'Offline ሞዴል፦ Amharic-ASR-v1 በ SaarAI የተሰራ ነው (https://huggingface.co/SaarAI/Amharic-ASR-v1)፤ የተገነባው በ Ethio-ASR (https://huggingface.co/badrex/Ethio-ASR-amharic) ላይ ነው። ፈቃዱ CC BY 4.0 ነው (https://creativecommons.org/licenses/by/4.0/)።',
         'የመስመር ላይ ጽሑፍና ትርጉም በ Google Gemini ይሰራል።',
-        'Amharic Subs ከSaarAI ወይም ከEthio-ASR ቡድን ጋር ግንኙነት የለውም፤ እነሱም ይህን ፕለጊን አልደገፉትም። ለሞዴሉ ባለቤቶች ትልቅ ምስጋና ይገባቸዋል።',
+        'ለሞዴሉ ባለቤቶች ትልቅ ምስጋና ይገባቸዋል።',
       ],
     },
     finalBand: {
@@ -231,7 +283,7 @@ export const T = {
       copiedBtn: 'Copied ✓',
       buyBtn: 'Buy on Telegram',
       small:
-        'Windows 10/11 · Premiere Pro 2022+ · 3 days free',
+        'Windows 10/11 · Premiere Pro 2021+ · 3 days free',
       phoneNote:
         'The plugin runs on a Windows computer – copy the link and open it on your PC.',
       copyLinkBtn: 'Copy Link',
@@ -239,20 +291,20 @@ export const T = {
     },
     features: [
       {
-        title: 'Three modes',
-        desc: 'Best (best timing, online), Low (faster, online), Offline (no internet, Amharic only)',
+        title: 'Four modes',
+        desc: 'T1 · Best (Gemini Transcribe 1), 3.5 · Good, 2.5 · Low Q (online), Offline (Amharic & English, no internet)',
       },
       {
         title: '4 languages in one tap',
-        desc: 'Amharic, English, Afaan Oromoo, Tigrinya',
+        desc: 'Amharic & English: online and offline · Afaan Oromoo & Tigrinya: online only',
       },
       {
         title: 'Straight to Timeline',
-        desc: 'One button makes the subtitles; "Add captions to the timeline" puts them straight into Premiere',
+        desc: 'One button makes the subtitles; pick from 32 animated designs and add captions straight to Premiere',
       },
       {
-        title: 'Caption style',
-        desc: 'Caption length and 1 or 2 lines under "Caption style"',
+        title: 'Caption & Design style',
+        desc: 'Customize caption length, 1 or 2 lines, word font, highlight color, size, and position with live preview',
       },
       {
         title: 'Translation',
@@ -264,37 +316,86 @@ export const T = {
       },
       {
         title: 'Simple Settings',
-        desc: 'License, API key, Offline model',
+        desc: 'License, API key, Offline models (Amharic & English)',
       },
     ],
+    whatsNew: {
+      title: 'New in v1.3.0',
+      items: [
+        {
+          emoji: '🎬',
+          text: '32 animated caption designs (word-by-word highlight)',
+        },
+        {
+          emoji: '✂️',
+          text: 'Subtitle marked part only (In → Out)',
+        },
+        {
+          emoji: '📺',
+          text: 'Live preview — for vertical (Reels/TikTok) & horizontal video',
+        },
+        {
+          emoji: '🔤',
+          text: 'Custom font for the spoken word (Premiere 2025+)',
+        },
+        {
+          emoji: '🔄',
+          text: 'Resumes from where it stopped if internet or power drops',
+        },
+        {
+          emoji: '🔔',
+          text: 'Gentle sound chime when the job finishes',
+        },
+        {
+          emoji: '⌨️',
+          text: 'Amharic updates live as you check and fix words',
+        },
+        {
+          emoji: '🛠',
+          text: 'New installer and lots of improvements',
+        },
+      ],
+    },
     howItWorks: {
       title: 'How to use',
       steps: [
         'Premiere → Window › Extensions › Amharic Subs',
         'Choose mode and language',
         'Press "Generate subtitles"',
-        'Press "Add captions to the timeline"',
+        'Pick a Design (or None) → add captions to the timeline',
       ],
       settingsTip: 'Settings is the ⚙ button at the top right of the panel.',
     },
     screenshots: {
       title: 'Plugin screenshots',
-      captions: ['Subtitles', 'Translate', 'Silence', 'Settings'],
+      captions: [
+        'Subtitles',
+        'Check and fix',
+        'Caption style',
+        'Design style',
+        'Translate',
+        'Silence',
+        'Settings',
+      ],
     },
     models: {
-      title: 'The Three Modes',
+      title: 'Four Modes',
       items: [
         {
-          title: 'Best — Best timing (Online)',
-          desc: 'For top-tier accuracy and timing sync; requires internet.',
+          title: 'T1 · Best',
+          desc: 'Most accurate (new Gemini Transcribe 1, requires internet).',
         },
         {
-          title: 'Low — Faster (Online)',
-          desc: 'For quick turnaround; requires internet.',
+          title: '3.5 · Good',
+          desc: 'Accurate with good timing (requires internet).',
         },
         {
-          title: 'Offline — No internet (Amharic only)',
-          desc: 'Runs 100% locally with SaarAI Amharic-ASR-v1 (2.5 GB) without Wi-Fi or API key (Amharic only).',
+          title: '2.5 · Low Q',
+          desc: 'Fast turnaround, lower quality (requires internet).',
+        },
+        {
+          title: 'Offline',
+          desc: 'No internet or API key needed (Amharic & English). Amharic: Small 0.6 GB or Large 2.5 GB (SaarAI Amharic-ASR-v1); English: 0.25 GB.',
         },
       ],
     },
@@ -302,7 +403,7 @@ export const T = {
       title: 'One-time payment',
       price: '400 Birr',
       per: 'Pay once · for one computer',
-      list: 'All features · Offline Amharic · Free updates · Telegram support',
+      list: 'All features · Offline Amharic & English · 32 designs · Free updates · Telegram support',
       badge: 'Try 3 days free – no payment needed',
       button: 'Buy on Telegram',
       small: 'Pay with telebirr or CBE',
@@ -347,6 +448,14 @@ export const T = {
           a: 'Amharicsubs (capital A at the start).',
         },
         {
+          q: 'What happens if the internet disconnects?',
+          a: 'Press Generate again — the completed parts are saved, and only the remaining parts will run.',
+        },
+        {
+          q: "Install says 'No module named pip' – what do I do?",
+          a: 'Download the new setup and press Try again; if it still happens, message @AmharicSubsSupportBot.',
+        },
+        {
           q: 'Windows says "Windows protected your PC" — what do I do?',
           a: 'Click "More info", then "Run anyway". Windows shows this because the app is new and not yet known to it; it is not a virus.',
         },
@@ -375,9 +484,9 @@ export const T = {
     credits: {
       title: 'Credits',
       items: [
-        `Offline model: Amharic-ASR-v1 by SaarAI (https://huggingface.co/SaarAI/Amharic-ASR-v1), built on Ethio-ASR (https://huggingface.co/badrex/Ethio-ASR-amharic). Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).\nChanges made: only the acoustic model is used; its KenLM language model is not included. The model weights are not changed.`,
+        'Offline model: Amharic-ASR-v1 by SaarAI (https://huggingface.co/SaarAI/Amharic-ASR-v1), built on Ethio-ASR (https://huggingface.co/badrex/Ethio-ASR-amharic). Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).',
         'Online transcription and translation use Google Gemini.',
-        'Amharic Subs is not affiliated with or endorsed by SaarAI or the Ethio-ASR team. Many thanks to the model authors.',
+        'Many thanks to the model authors.',
       ],
     },
     finalBand: {
