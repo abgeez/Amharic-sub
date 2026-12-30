@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="am" class="scroll-smooth dark" style="background-color: #0f1012; color: #f2f3f5;">
+<html lang="am" class="scroll-smooth dark" style="background-color: #08090b; color: #f3f4f6;">
   <head>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-GF6CBMKBS3"></script>
@@ -9,22 +9,36 @@
       gtag('js', new Date());
       gtag('config', 'G-GF6CBMKBS3');
     </script>
+    <script>
+      window.addEventListener('error', function(event) {
+        if (event.message && event.message.includes('Cannot set property fetch of #<Window>')) {
+          event.stopImmediatePropagation();
+          event.preventDefault();
+        }
+      }, true);
+      window.addEventListener('unhandledrejection', function(event) {
+        if (event.reason && event.reason.message && event.reason.message.includes('Cannot set property fetch of #<Window>')) {
+          event.stopImmediatePropagation();
+          event.preventDefault();
+        }
+      }, true);
+    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Amharic Subs – Amharic Subtitles Plugin for Premiere Pro (AI)</title>
-    <meta name="description" content="Create Amharic subtitles automatically in Adobe Premiere Pro with AI. Translate to Oromoo, Tigrinya and English. Offline mode. 3-day free trial." />
-    <meta name="keywords" content="Amharic subtitles Premiere Pro, አማርኛ Subtitle, Premiere Pro plugin Amharic, Afaan Oromoo subtitles, Tigrinya captions Premiere, Ethiopian video editing plugin, Amharic Subs, AI voice transcription Premiere Pro, Adobe Premiere Pro Amharic extension, Ethiopian youtube subtitle generator, አማርኛ ቪዲዮ ሰብታይትል, Premiere Pro auto caption plugin, Habesha video editor tools, Oromo subtitle generator Premiere, Tigrinya speech to text Premiere, Best Premiere Pro extension for subtitles, Offline Amharic speech recognition, Premiere Pro silence remover plugin, Ethiopian content creator tools, አማርኛ ቋንቋ ሰብታይትል ማውጫ, AI captioning tool for Premiere Pro, Multilingual subtitle plugin Premiere, Abgeez Amharic Subs, Premiere Pro plugin Windows, Ethiopian film editor software, Afaan Oromoo subtitle maker, Tigrinya video subtitle tool, Auto transcript generator Premiere Pro, የኢትዮጵያ ቪዲዮ ኤዲቲንግ ፕለጊን, Premiere Pro subtitle extension" />
+    <title>Amharic Subs 1.4.0 – Amharic, After Effects, CapCut & DaVinci Subtitles</title>
+    <meta name="description" content="Amharic Subs 1.4.0 works in Premiere Pro, After Effects, and as a Windows program for CapCut and DaVinci Resolve. AI captions, translations, and offline mode." />
+    <meta name="keywords" content="Amharic subtitles Premiere Pro, After Effects Amharic subtitles, CapCut Amharic captions, DaVinci Resolve Amharic subs, አማርኛ Subtitle, Amharic Subs 1.4.0" />
     <meta property="og:site_name" content="Amharic Subs" />
-    <meta property="og:title" content="Amharic Subs – የአማርኛ Subtitle ለPremiere Pro" />
-    <meta property="og:description" content="Create Amharic subtitles automatically in Adobe Premiere Pro with AI. Translate to Oromoo, Tigrinya and English. Offline mode. 3-day free trial." />
+    <meta property="og:title" content="Amharic Subs 1.4.0 – የአማርኛ Subtitle ለPremiere Pro, After Effects, CapCut & DaVinci" />
+    <meta property="og:description" content="Amharic Subs 1.4.0 works in Premiere Pro, After Effects, and as a Windows program for CapCut and DaVinci Resolve. AI captions, translations, and offline mode." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://amharic-sub.vercel.app/" />
     <meta property="og:image" content="https://pub-a557fbd8062e4b4ea0a94914d8ac9862.r2.dev/logo_2048.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Amharic Subs – Amharic Subtitles Plugin for Premiere Pro (AI)" />
-    <meta name="twitter:description" content="Create Amharic subtitles automatically in Adobe Premiere Pro with AI. Translate to Oromoo, Tigrinya and English. Offline mode. 3-day free trial." />
+    <meta name="twitter:title" content="Amharic Subs 1.4.0 – Amharic Subtitles" />
+    <meta name="twitter:description" content="Amharic Subs 1.4.0 works in Premiere Pro, After Effects, and as a Windows program for CapCut and DaVinci Resolve." />
     <meta name="twitter:image" content="https://pub-a557fbd8062e4b4ea0a94914d8ac9862.r2.dev/logo_2048.png" />
-    <meta name="theme-color" content="#0f1012" />
+    <meta name="theme-color" content="#08090b" />
 
     <link rel="icon" type="image/png" sizes="512x512" href="https://pub-a557fbd8062e4b4ea0a94914d8ac9862.r2.dev/AmharicSubs_icon_512.png" />
     <link rel="apple-touch-icon" href="https://pub-a557fbd8062e4b4ea0a94914d8ac9862.r2.dev/AmharicSubs_icon_512.png" />
@@ -35,7 +49,7 @@
       "@context": "https://schema.org",
       "@type": "WebSite",
       "name": "Amharic Subs",
-      "alternateName": "አማርኛ Subtitle ለ Premiere Pro",
+      "alternateName": "አማርኛ Subtitle ለ Premiere Pro, After Effects, CapCut & DaVinci",
       "url": "https://amharic-sub.vercel.app/"
     }
     </script>
@@ -48,8 +62,8 @@
       "name": "Amharic Subs",
       "operatingSystem": "Windows 10, Windows 11",
       "applicationCategory": "MultimediaApplication",
-      "softwareVersion": "1.3.0",
-      "description": "Amharic Subs is a Premiere Pro panel (Windows, Premiere Pro 2021+) that listens to your video with AI and creates Amharic captions directly on the timeline with 32 animated word-by-word designs. It also translates subtitles between Amharic, Afaan Oromoo, Tigrinya and English, removes silences, and has an offline mode (Amharic and English) that works without internet.",
+      "softwareVersion": "1.4.0",
+      "description": "Amharic Subs 1.4.0 works in Premiere Pro, After Effects, and as a Windows program for CapCut and DaVinci Resolve with AI captions, precise alignment, search, and offline mode.",
       "downloadUrl": "https://pub-a557fbd8062e4b4ea0a94914d8ac9862.r2.dev/AmharicSubs_Setup.zip",
       "offers": {
         "@type": "Offer",
@@ -63,109 +77,17 @@
     }
     </script>
 
-    <!-- Schema.org Structured Data (JSON-LD) for FAQPage -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "When do I get my key?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Within 2 minutes after you send the screenshot or number the system can confirm automatically. If the payment was made via USSD, send a screenshot for manual verification by the owner."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "The zip asks for a password – what is it?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Amharicsubs (capital A at the start)."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What happens if the internet disconnects?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Press Generate again — the completed parts are saved, and only the remaining parts will run."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Install says 'No module named pip' – what do I do?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Download the new setup and press Try again; if it still happens, message @AmharicSubsSupportBot."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Windows says \"Windows protected your PC\" — what do I do?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Click \"More info\", then \"Run anyway\". Windows shows this because the app is new and not yet known to it; it is not a virus."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What is the API key? Do I pay?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "It is free. Get it in 2 minutes at aistudio.google.com/apikey with Gmail. Not needed for offline."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Does it work without internet?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes, after downloading the offline model once. Translation still needs internet."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "It says 'DAILY limit'?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Today's free limit is used. Create a new key with 'Create API key in new project' in AI Studio or switch to Offline mode."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Does it work on Mac?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Windows only for now."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "I changed my computer?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Message @AmharicSubsSupportBot and we move your key."
-          }
-        }
-      ]
-    }
-    </script>
-
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Noto+Sans+Ethiopic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Ethiopic:wght@400;500;600;700&display=swap" rel="stylesheet" />
     
     <style>
-      /* Critical immediate dark background to prevent white screen flash */
       html, body {
-        background-color: #0f1012 !important;
-        color: #f2f3f5 !important;
+        background-color: #08090b !important;
+        color: #f3f4f6 !important;
         margin: 0;
         padding: 0;
       }
-      /* Visually hide raw pre-rendered SEO text so human users never see a flash of unstyled content */
       .seo-prerender {
         position: absolute !important;
         width: 1px !important;
@@ -177,13 +99,12 @@
         white-space: normal !important;
         border: 0 !important;
       }
-      /* Clean dark loader before React mounts */
       .app-preloader {
         min-height: 100vh;
         display: flex;
         align-items: center;
         justify-content: center;
-        background-color: #0f1012;
+        background-color: #08090b;
       }
       .app-preloader-spin {
         width: 28px;
@@ -197,144 +118,17 @@
         to { transform: rotate(360deg); }
       }
     </style>
-
-    <script>
-      (function () {
-        try {
-          var originalFetch = window.fetch;
-          if (originalFetch) {
-            Object.defineProperty(window, 'fetch', {
-              configurable: true,
-              enumerable: true,
-              get: function () {
-                return originalFetch;
-              },
-              set: function (newFetch) {
-                if (typeof newFetch === 'function') {
-                  originalFetch = newFetch;
-                }
-              }
-            });
-          }
-        } catch (e) {}
-
-        window.addEventListener(
-          'error',
-          function (event) {
-            if (
-              (event.filename && event.filename.indexOf('chrome-extension://') === 0) ||
-              (event.message && event.message.indexOf('Cannot set property fetch of #<Window>') !== -1)
-            ) {
-              event.stopImmediatePropagation();
-              event.preventDefault();
-            }
-          },
-          true
-        );
-      })();
-    </script>
   </head>
-  <body style="background-color: #0f1012; color: #f2f3f5; margin: 0;" class="bg-[#0f1012] text-[#f2f3f5] antialiased selection:bg-[#0a84ff] selection:text-white">
+  <body style="background-color: #08090b; color: #f3f4f6; margin: 0;">
     <div id="root">
       <div class="app-preloader">
         <div class="app-preloader-spin"></div>
       </div>
       <div class="seo-prerender">
         <main>
-          <h1>Amharic Subs – AI Amharic subtitles plugin for Adobe Premiere Pro</h1>
-        <p>Amharic Subs is a Premiere Pro panel (Windows, Premiere Pro 2021+) that listens to your video with AI and creates Amharic captions directly on the timeline with 32 animated caption designs. It also translates subtitles between Amharic, Afaan Oromoo, Tigrinya and English, removes silences, and has an offline mode (Amharic Small 0.6 GB / Large 2.5 GB SaarAI Amharic-ASR-v1 and English 0.25 GB) that works without internet.</p>
-        
-        <h2>Features / ምን ይሰራል?</h2>
-        <ul>
-          <li><strong>Four modes / አራት ሁነታ:</strong> T1 · Best (Gemini Transcribe 1, online), 3.5 · Good (online), 2.5 · Low Q (online), Offline (no internet, Amharic &amp; English)</li>
-          <li><strong>4 languages in one tap / 4 ቋንቋ በአንድ ጠቅታ:</strong> Amharic &amp; English: online and offline · Afaan Oromoo &amp; Tigrinya: online only / አማርኛ እና English፦ በኢንተርኔትና ያለ ኢንተርኔት · Afaan Oromoo እና ትግርኛ፦ በኢንተርኔት ብቻ</li>
-          <li><strong>32 Animated Caption Designs / 32 አኒሜሽን ካፕሽን ዲዛይኖች:</strong> Word-by-word highlight designs with live preview and custom fonts (Premiere 2025+)</li>
-          <li><strong>Marked part only (In → Out):</strong> Subtitle only the selected In → Out section and resume automatically if internet drops</li>
-          <li><strong>Translation / ትርጉም:</strong> Translation between the 4 languages / ትርጉም በ4ቱ ቋንቋዎች መካከል</li>
-          <li><strong>Silence remover / ዝምታ ማስወገጃ:</strong> Gentle / Normal / Strong – one tap / Gentle / Normal / Strong – በአንድ ጠቅታ</li>
-          <li><strong>Simple Settings / ቀላል Settings:</strong> License, API key, Offline models (Amharic &amp; English)</li>
-        </ul>
-
-        <h2>How to use / እንዴት እንደሚሰራ</h2>
-        <ol>
-          <li>Premiere → Window › Extensions › Amharic Subs</li>
-          <li>Choose mode and language / ሁነታና ቋንቋ ይምረጡ</li>
-          <li>Press "Generate subtitles" / "Generate subtitles" ይጫኑ</li>
-          <li>Pick a Design (or None) → add captions to the timeline / Design ይምረጡ (ወይም None) → captions ን ወደ timeline ያስገቡ</li>
-        </ol>
-        <p>Settings is the ⚙ button at the top right of the panel. / Settings በፓነሉ ላይኛው ቀኝ በኩል ያለው ⚙ ምልክት ነው።</p>
-
-        <h2>Price &amp; Licensing / ዋጋ</h2>
-        <p>Price: 400 ETB, 3-day free trial. All features, Offline Amharic &amp; English, 32 animated designs, free updates. Payment: telebirr or CBE via Telegram <a href="https://t.me/AmharicSubsBot">@AmharicSubsBot</a>.</p>
-        <p>የአንድ ጊዜ ክፍያ 400 ብር · ለ 3 ቀን በነፃ ይሞክሩ። በቴሌብር ወይም በንግድ ባንክ (CBE) በ Telegram ቦት @AmharicSubsBot ይክፈሉ።</p>
-
-        <h2>Download / አውርድ</h2>
-        <p>Download installer for Windows 10/11 (Premiere Pro 2021+): <a href="https://pub-a557fbd8062e4b4ea0a94914d8ac9862.r2.dev/AmharicSubs_Setup.zip">AmharicSubs_Setup.zip</a> (Zip password: Amharicsubs) or <a href="https://t.me/Amharic_Sub">Our Telegram channel / የTelegram ቻናላችን</a></p>
-
-        <section>
-          <h2>Frequently Asked Questions (FAQ) / ተደጋጋሚ ጥያቄዎች</h2>
-          
-          <h3>When do I get my key?</h3>
-          <p>Within 2 minutes after you send the screenshot or number the system can confirm automatically. If the payment was made via USSD, send a screenshot for manual verification by the owner.</p>
-
-          <h3>ቁልፉ መቼ ይደርሰኛል?</h3>
-          <p>ስክሪንሾቱን ወይም ቁጥሩን ከላኩ በኋላ በ2 ደቂቃ ውስጥ ሲስተሙ አረጋግጦ ይልክልዎታል። ክፍያው በ USSD ከተፈፀመ ስክሪንሻት በመላክ በ ባለቤቱ በእጅ ይረጋግጣል።</p>
-
-          <h3>The zip asks for a password – what is it?</h3>
-          <p>Amharicsubs (capital A at the start).</p>
-
-          <h3>zip ፋይሉ ይለፍ ቃል ይጠይቃል፤ ምንድነው?</h3>
-          <p>Amharicsubs (የመጀመሪያው A ትልቅ ፊደል ነው)።</p>
-
-          <h3>What happens if the internet disconnects?</h3>
-          <p>Press Generate again — the completed parts are saved, and only the remaining parts will run.</p>
-
-          <h3>ኢንተርኔት ቢቋረጥ ምን ይሆናል?</h3>
-          <p>እንደገና Generate ይጫኑ፤ የተጠናቀቁት ክፍሎች ተቀምጠዋል፣ የቀረው ብቻ ይሰራል።</p>
-
-          <h3>Install says 'No module named pip' – what do I do?</h3>
-          <p>Download the new setup and press Try again; if it still happens, message @AmharicSubsSupportBot.</p>
-
-          <h3>Install ላይ 'No module named pip' ቢለኝ?</h3>
-          <p>አዲሱን setup ያውርዱና Try again ይጫኑ፤ ካልሆነ @AmharicSubsSupportBot ን ያናግሩ።</p>
-
-          <h3>Windows says "Windows protected your PC" — what do I do?</h3>
-          <p>Click "More info", then "Run anyway". Windows shows this because the app is new and not yet known to it; it is not a virus.</p>
-
-          <h3>"Windows protected your PC" ብሎ ከለከለኝ፤ ምን ላድርግ?</h3>
-          <p>"More info" ን ከዚያ "Run anyway" ን ይጫኑ። ፕሮግራሙ አዲስ ስለሆነ Windows ገና አያውቀውም፤ ቫይረስ አይደለም።</p>
-
-          <h3>What is the API key? Do I pay?</h3>
-          <p>It is free. Get it in 2 minutes at aistudio.google.com/apikey with Gmail. Not needed for offline.</p>
-
-          <h3>API key ምንድነው? ይከፈልበትን?</h3>
-          <p>ነፃ ነው። በGmail ከ aistudio.google.com/apikey በ2 ደቂቃ ያገኙታል። Offline ሲጠቀሙ አያስፈልግም።</p>
-
-          <h3>Does it work without internet?</h3>
-          <p>Yes, after downloading the offline model once. Translation still needs internet.</p>
-
-          <h3>ያለ ኢንተርኔት ይሰራል?</h3>
-          <p>አዎ፣ Offline ሞዴሉን አንዴ ካወረዱ subtitle ይሰራል። ትርጉም ግን ኢንተርኔት ይፈልጋል።</p>
-
-          <h3>It says 'DAILY limit'?</h3>
-          <p>Today's free limit is used. Create a new key with 'Create API key in new project' in AI Studio or switch to Offline mode.</p>
-
-          <h3>'DAILY limit' ቢለኝ?</h3>
-          <p>የዛሬው ነፃ ገደብ አልቋል። በAI Studio 'Create API key in new project' ብለው አዲስ key ያውጡ ወይም Offline ሁነታን ይጠቀሙ።</p>
-
-          <h3>Does it work on Mac?</h3>
-          <p>Windows only for now.</p>
-
-          <h3>Mac ላይ ይሰራል?</h3>
-          <p>ለአሁን Windows ብቻ።</p>
-
-          <h3>I changed my computer?</h3>
-          <p>Message <a href="https://t.me/AmharicSubsSupportBot">@AmharicSubsSupportBot</a> and we move your key.</p>
-
-          <h3>ኮምፒውተር ብቀይርስ?</h3>
-          <p><a href="https://t.me/AmharicSubsSupportBot">@AmharicSubsSupportBot</a> ን ያናግሩ፤ ቁልፍዎን እናዛውራለን።</p>
-        </section>
-      </main>
+          <h1>Amharic Subs 1.4.0 – One program that works in three places</h1>
+          <p>In Premiere Pro, After Effects, and as its own Windows program for CapCut and DaVinci Resolve.</p>
+        </main>
       </div>
     </div>
     <script type="module" src="/src/main.tsx"></script>

@@ -1,0 +1,63 @@
+Update my existing website for Amharic Subs to version 1.4.0. I attached screenshots of the new interface and the file AI_Studio_reference.html.
+
+RULES
+- Keep my current design: colours, fonts, logo, header, footer and page order. Do not rebuild the site.
+- Use AI_Studio_reference.html only for the new texts (Amharic and English), the order of the images and the image links. Fit them into my own design. Do not copy its header.
+- Use the exact image links below in <img> tags. Do not draw, generate, redraw or replace the screenshots, and do not use the attached files as local paths.
+- Do not invent user numbers, reviews, ratings or customer logos.
+- Never put an API key, token or secret in the code. The zip password below is public and is allowed.
+
+IMAGES (base link: https://pub-a557fbd8062e4b4ea0a94914d8ac9862.r2.dev/ui/)
+1. HERO, at the top of the home page, replaces the old product picture:
+   hero-all.webp  (2400 x 1300)
+2. NEW SECTION "Works in three places", directly after the hero. Three parts, one under the other:
+   PREMIERE PRO (tall panel images, show them at most 470 px wide, never stretched)
+     premiere-captions.webp    main image
+     premiere-pauses.webp      "Remove pauses in one go"
+     premiere-translate.webp   "Translate to another language"
+     premiere-style.webp       optional, design settings
+   AFTER EFFECTS (tall panel images, at most 560 px wide)
+     aftereffects-captions.webp   main image
+     aftereffects-style.webp      "Make the design yours"
+   WINDOWS PROGRAM FOR CAPCUT AND DAVINCI (wide images, full width of the content)
+     English page:  desktop-captions.webp, desktop-designs.webp, desktop-export.webp, desktop-generate.webp
+     Amharic page:  desktop-captions-am.webp, desktop-designs-am.webp, desktop-export-am.webp, desktop-generate-am.webp
+3. Remove the old screenshots of version 1.3.0 and older.
+For every image: a short alt text, rounded corners, thin dark border, loading="lazy" (not for the hero), correct width and height so the page does not jump. A click opens the image large. On phones show one column with no sideways scrolling.
+
+DOWNLOAD
+- Main button "Download (.zip)": https://pub-a557fbd8062e4b4ea0a94914d8ac9862.r2.dev/AmharicSubs_Setup.zip
+  Under it: "Zip password: Amharicsubs" with a copy button.
+- Second link "Download .exe": https://pub-a557fbd8062e4b4ea0a94914d8ac9862.r2.dev/AmharicSubs_Setup.exe
+- Text: "Version 1.4.0 · Windows 10 or 11 · about 8 MB (zip)"
+- Small note: "Windows may show 'Unknown publisher'. Click More info, then Run anyway."
+
+WHAT IS NEW IN 1.4.0
+- Captions sit more exactly on the voice, in Amharic and English
+- New panel inside After Effects
+- New Windows program for CapCut and DaVinci Resolve
+- Modes are now T1, 3.8, 3.5 and Offline
+- Search inside the captions
+- Pause remover (Premiere Pro)
+- Export from the Windows program: .srt, see-through .mov (with or without sound), full video .mp4
+- Messages in plain Amharic and English
+
+LANGUAGES
+- Amharic and English: online and offline
+- Afaan Oromoo and Tigrinya: online only, with the note "please check the words after generating"
+- Online modes need the user's own free Gemini API key
+
+PRICE AND LINKS
+- 3-day free trial, then 400 birr, one payment, one computer. telebirr or CBE.
+- "Buy a license": https://t.me/AmharicSubsBot
+- "Support": https://t.me/AmharicSubsSupportBot
+- "Telegram channel": https://t.me/Amharic_Sub
+
+HOW TO INSTALL
+1. Close Premiere Pro and After Effects.
+2. Download the zip and open it with the password Amharicsubs.
+3. Run AmharicSubs_Setup.exe.
+4. In Premiere Pro or After Effects open Window > Extensions > Amharic Subs. For CapCut or DaVinci, open the Amharic Subs program in Windows.
+Already installed? Install the new version over the old one. The license stays.
+
+Remove every mention of version 1.3.0 or older and of the "2.5" mode. If the site has Amharic and English, update both. When you finish, list everything you changed and any image link that does not load.
