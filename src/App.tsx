@@ -2,11 +2,6 @@ import React, { useState, useEffect } from 'react';
 import {
   Download,
   Sparkles,
-  Languages,
-  Scissors,
-  Cpu,
-  Sliders,
-  Settings,
   ChevronDown,
   CheckCircle,
   Copy,
@@ -132,27 +127,6 @@ export default function App() {
     });
   };
 
-  const renderCreditText = (text: string) => {
-    const urlRegex = /(https?:\/\/[^\s)]+)/g;
-    const parts = text.split(urlRegex);
-    return parts.map((part, i) => {
-      if (part.startsWith('http')) {
-        return (
-          <a
-            key={i}
-            href={part}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-[#0a84ff] underline hover:opacity-80 break-all font-mono text-[11px]"
-          >
-            {part}
-          </a>
-        );
-      }
-      return part;
-    });
-  };
-
   return (
     <div className="min-h-screen flex flex-col justify-between bg-[#08090b] text-[#f3f4f6] font-sans selection:bg-[#0a84ff] selection:text-white">
       {/* Toast Notification */}
@@ -219,7 +193,7 @@ export default function App() {
       {/* MAIN CONTENT */}
       <main className="flex-1">
         {/* 2. HERO */}
-        <div className="max-w-[1180px] mx-auto px-[22px] text-center pt-[76px] pb-[30px]">
+        <div className="max-w-[1180px] mx-auto px-[22px] text-center pt-[64px] pb-[20px]">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#101216] border border-[#23262e] text-xs font-medium text-[#0a84ff] mb-4">
             <Sparkles className="w-3.5 h-3.5" />
             <span>{t.hero.label}</span>
@@ -253,7 +227,7 @@ export default function App() {
             </a>
           </div>
 
-          <div className="flex flex-col items-center justify-center gap-2 mb-[34px]">
+          <div className="flex flex-col items-center justify-center gap-2 mb-[30px]">
             <p className="text-[14.5px] text-[#a0a6b2]">
               <span>{t.hero.zipPasswordLabel}</span>
               <code className="bg-[#1a1d24] text-white rounded-md px-2 py-0.5 mx-1.5 font-mono select-all border border-[#23262e]">
@@ -293,7 +267,7 @@ export default function App() {
         </div>
 
         {/* PREMIERE PRO SECTION */}
-        <section id="premiere" className="py-[78px] border-t border-[#23262e]">
+        <section id="premiere" className="py-[54px] border-t border-[#23262e]">
           <div className="max-w-[1180px] mx-auto px-[22px]">
             <h2 className="text-[clamp(27px,3.6vw,40px)] font-bold leading-[1.25] mb-3">
               {t.worksInThree.premiereTitle}
@@ -368,7 +342,7 @@ export default function App() {
 
                 <div className="item">
                   <h3 className="text-[20px] font-bold mb-[6px] leading-[1.4]">
-                    {lang === 'am' ? 'ዲዛይን እና ቅንብሮች' : 'Design & Settings'}
+                    {lang === 'am' ? 'የዲዛይን ቅንብሮች' : 'Design Settings'}
                   </h3>
                   <p className="text-[#a0a6b2] text-[17px] leading-relaxed">
                     {lang === 'am'
@@ -395,7 +369,7 @@ export default function App() {
         </section>
 
         {/* AFTER EFFECTS SECTION */}
-        <section id="aftereffects" className="py-[78px] border-t border-[#23262e]">
+        <section id="aftereffects" className="py-[54px] border-t border-[#23262e]">
           <div className="max-w-[1180px] mx-auto px-[22px]">
             <h2 className="text-[clamp(27px,3.6vw,40px)] font-bold leading-[1.25] mb-3">
               {t.worksInThree.afterEffectsTitle}
@@ -447,7 +421,7 @@ export default function App() {
         </section>
 
         {/* WINDOWS PROGRAM FOR CAPCUT AND DAVINCI SECTION */}
-        <section id="windows" className="py-[78px] border-t border-[#23262e]">
+        <section id="windows" className="py-[54px] border-t border-[#23262e]">
           <div className="max-w-[1180px] mx-auto px-[22px]">
             <h2 className="text-[clamp(27px,3.6vw,40px)] font-bold leading-[1.25] mb-3">
               {t.worksInThree.windowsTitle}
@@ -563,7 +537,7 @@ export default function App() {
         </section>
 
         {/* 3. WHAT IS NEW IN 1.4.0 */}
-        <section id="features" className="py-[78px] border-t border-[#23262e] bg-[#101216]/50">
+        <section id="features" className="py-[54px] border-t border-[#23262e] bg-[#101216]/50">
           <div className="max-w-[1180px] mx-auto px-[22px] space-y-10">
             <div className="text-center max-w-xl mx-auto space-y-3">
               <h2 className="text-[28px] sm:text-[36px] font-bold font-display">
@@ -590,7 +564,7 @@ export default function App() {
         </section>
 
         {/* 4. HOW TO INSTALL & USE */}
-        <section className="py-[78px] border-t border-[#23262e]">
+        <section className="py-[54px] border-t border-[#23262e]">
           <div className="max-w-[850px] mx-auto px-[22px] space-y-8">
             <div className="text-center max-w-xl mx-auto space-y-3">
               <h2 className="text-[28px] sm:text-[36px] font-bold font-display">
@@ -641,7 +615,7 @@ export default function App() {
         </section>
 
         {/* 5. PRICE */}
-        <section id="pricing" className="py-[78px] border-t border-[#23262e] bg-[#101216]/40">
+        <section id="pricing" className="py-[54px] border-t border-[#23262e] bg-[#101216]/40">
           <div className="max-w-[700px] mx-auto px-[22px] space-y-12">
             <div className="p-8 sm:p-10 rounded-3xl bg-[#101216] border border-[#23262e] relative overflow-hidden space-y-8 shadow-2xl">
               <div className="absolute top-6 right-6 px-3 py-1 rounded-full bg-[#0a84ff]/10 border border-[#0a84ff]/30 text-xs font-semibold text-[#0a84ff]">
@@ -682,7 +656,7 @@ export default function App() {
         </section>
 
         {/* 6. HOW TO PAY */}
-        <section className="py-[78px] border-t border-[#23262e]">
+        <section className="py-[54px] border-t border-[#23262e]">
           <div className="max-w-[1000px] mx-auto px-[22px] space-y-12">
             <div className="text-center max-w-xl mx-auto space-y-3">
               <h2 className="text-[28px] sm:text-[36px] font-bold font-display">
@@ -743,7 +717,7 @@ export default function App() {
         </section>
 
         {/* 7. INSTALL HELP */}
-        <section className="py-[78px] border-t border-[#23262e] bg-[#101216]/30">
+        <section className="py-[54px] border-t border-[#23262e] bg-[#101216]/30">
           <div className="max-w-[800px] mx-auto px-[22px]">
             <div className="p-6 sm:p-8 rounded-[16px] bg-[#101216] border border-[#23262e] space-y-6 shadow-xl">
               <div className="flex items-center gap-3 border-b border-[#23262e] pb-4">
@@ -814,7 +788,7 @@ export default function App() {
         </section>
 
         {/* 8. FAQ */}
-        <section id="faq" className="py-[78px] border-t border-[#23262e]">
+        <section id="faq" className="py-[54px] border-t border-[#23262e]">
           <div className="max-w-[800px] mx-auto px-[22px] space-y-10">
             <div className="text-center max-w-xl mx-auto space-y-3">
               <h2 className="text-[28px] sm:text-[36px] font-bold font-display">
@@ -854,7 +828,7 @@ export default function App() {
         </section>
 
         {/* 9. FINAL BAND */}
-        <section className="py-[78px] border-t border-[#23262e] bg-gradient-to-b from-[#08090b] to-[#101216]/60 text-center">
+        <section className="py-[54px] border-t border-[#23262e] bg-gradient-to-b from-[#08090b] to-[#101216]/60 text-center">
           <div className="max-w-[800px] mx-auto px-[22px] space-y-8">
             <h2 className="text-2xl sm:text-4xl font-bold font-display">
               {t.finalBand.title}
@@ -927,26 +901,6 @@ export default function App() {
             </div>
           </div>
         </section>
-
-        {/* CREDITS SECTION */}
-        <section id="credits" className="py-12 px-[22px] border-t border-[#23262e] bg-[#08090b]">
-          <div className="max-w-[850px] mx-auto space-y-4">
-            <h3 className="text-xs font-semibold tracking-wider uppercase font-display">
-              {t.credits.title}
-            </h3>
-
-            <div className="space-y-3 text-xs text-[#a0a6b2] leading-relaxed">
-              {t.credits.items.map((item, idx) => (
-                <div key={idx} className="flex items-start gap-2.5">
-                  <span className="text-[#0a84ff] text-base leading-none mt-0.5">•</span>
-                  <div className="whitespace-pre-line flex-1">
-                    {renderCreditText(item)}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
       </main>
 
       {/* 10. FOOTER */}
@@ -985,12 +939,6 @@ export default function App() {
               className="hover:text-white transition-colors"
             >
               {t.footer.channel}
-            </a>
-            <a
-              href="#credits"
-              className="hover:text-white underline underline-offset-4 transition-colors cursor-pointer"
-            >
-              {t.footer.credits}
             </a>
             <button
               onClick={() => setIsPrivacyOpen(true)}

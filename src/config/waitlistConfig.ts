@@ -42,7 +42,7 @@ export const ASSET_URLS = {
 export const T = {
   am: {
     nav: {
-      features: 'ምን ይሰራል?',
+      features: 'ባህሪያት',
       pricing: 'ዋጋ',
       faq: 'ጥያቄዎች',
       download: 'ZIP አውርድ',
@@ -50,7 +50,7 @@ export const T = {
     hero: {
       label: 'ለPremiere Pro · After Effects · CapCut · DaVinci',
       title: 'አንድ ፕሮግራም፣ በሦስት ቦታ ይሠራል',
-      text: 'በ Premiere Pro፣ በ After Effects እና በራሱ የዊንዶውስ ፕሮግራም (ለ CapCut እና DaVinci)። ቪዲዮዎን ያስገቡ፣ ካፕሽኑ በራሱ ይሠራል።',
+      text: 'በ Premiere Pro፣ በ After Effects እና በራሱ የዊንዶውስ ፕሮግራም (ለ CapCut እና DaVinci)። ቪዲዮዎን ያስገቡ፣ ሰብታይትሉ በራሱ ይሠራል።',
       downloadBtn: 'ZIP አውርድ (.zip)',
       downloadExeBtn: 'ሊንክ .exe',
       telegramExeBtn: '.exe በTelegram ያውርዱ',
@@ -59,7 +59,7 @@ export const T = {
       copiedBtn: 'Copied ✓',
       buyBtn: 'ላይሰንስ ግዛ',
       small:
-        'Version 1.4.0 · Windows 10 ወይም 11 · about 8 MB (zip) · 3 ቀን በነፃ፣ ከዚያ 400 ብር አንድ ጊዜ',
+        'Version 1.4.0 · Windows 10 ወይም 11 · 8 MB ገደማ (zip) · ለ 3 ቀን በነፃ፣ ከዚያ 400 ብር አንድ ጊዜ',
       phoneNote:
         'ፕሮግራሙ የሚሰራው በWindows ኮምፒውተር ላይ ነው – ሊንኩን ኮፒ አድርገው በኮምፒውተርዎ ይክፈቱ።',
       copyLinkBtn: 'ሊንክ ኮፒ አድርግ',
@@ -68,20 +68,20 @@ export const T = {
     worksInThree: {
       title: 'በሦስት ቦታ ይሠራል',
       premiereTitle: 'Premiere Pro',
-      premiereDesc: 'በ Premiere ውስጥ የሚከፈት ፓነል። ከ Premiere ሳይወጡ ካፕሽን ይሥሩ፣ ቃላቱን ያርሙ፣ ወደ timeline ይጨምሩ። ከ 2021 ጀምሮ ይሠራል።',
+      premiereDesc: 'በ Premiere ውስጥ የሚከፈት ፓነል። ከ Premiere ሳይወጡ ሰብታይትል ይሥሩ፣ ቃላቱን ያርሙ፣ ወደ timeline ይጨምሩ። ከ 2021 ጀምሮ ይሠራል።',
       afterEffectsTitle: 'After Effects',
-      afterEffectsDesc: 'ያው ፓነል አሁን በ After Effects ውስጥም አለ። ካፕሽኑ ወደ composition ይገባል፣ መጠኑንና ቦታውን በተንሸራታቹ ያስተካክላሉ።',
-      windowsTitle: 'የዊንዶውስ ፕሮግራም፣ ለ CapCut እና DaVinci',
-      windowsDesc: 'Premiere የለዎትም? ይህ ፕሮግራም ብቻውን ይሠራል። ቪዲዮውን ያስገቡ፣ ካፕሽኑን ያዘጋጁ፣ ከዚያ ወደ CapCut ወይም DaVinci የሚገባ ፋይል ያውጡ።',
+      afterEffectsDesc: 'ያው ፓነል አሁን በ After Effects ውስጥም አለ። ሰብታይትሉ ወደ composition ይገባል፣ መጠኑንና ቦታውን በተንሸራታቹ ያስተካክላሉ።',
+      windowsTitle: 'የዊንዶውስ ፕሮግራም (ለ CapCut እና DaVinci)',
+      windowsDesc: 'Premiere የለዎትም? ይህ ፕሮግራም ብቻውን ይሠራል። ቪዲዮውን ያስገቡ፣ ሰብታይትሉን ያዘጋጁ፣ ከዚያ ወደ CapCut ወይም DaVinci የሚገባ ፋይል ያውጡ።',
     },
     features: [
       {
         title: 'ትክክለኛ አሰላለፍ',
-        desc: 'ካፕሽኑ ከድምፁ ጋር በይበልጥ በትክክል ይገጥማል (በአማርኛ እና በእንግሊዝኛ)',
+        desc: 'ሰብታይትሉ ከድምፁ ጋር በይበልጥ በትክክል ይገጥማል (በአማርኛ እና በእንግሊዝኛ)',
       },
       {
         title: 'አራት ሁነታዎች',
-        desc: 'T1 · Best (Gemini Transcribe 1)፣ 3.8 · Good፣ 3.5 · Good፣ እና Offline (ያለ ኢንተርኔት)',
+        desc: 'T1 · Best (Gemini Transcribe 1)፣ 3.8፣ 3.5 እና Offline (ያለ ኢንተርኔት)',
       },
       {
         title: 'አራት ቋንቋዎች',
@@ -89,7 +89,7 @@ export const T = {
       },
       {
         title: 'የፍለጋ እና የዝምታ ማስወገጃ',
-        desc: 'በካፕሽኑ ውስጥ ቃል መፈለግ እና በ Premiere Pro ውስጥ ዝምታዎችን በአንድ ጊዜ ማስወገድ',
+        desc: 'በሰብታይትሉ ውስጥ ቃል መፈለግ እና በ Premiere Pro ውስጥ ዝምታዎችን በአንድ ጊዜ ማስወገድ',
       },
       {
         title: 'የማውጫ አማራጮች',
@@ -105,7 +105,7 @@ export const T = {
       items: [
         {
           emoji: '🎯',
-          text: 'ካፕሽኑ ከድምፁ ጋር በይበልጥ በትክክል ይገጥማል (በአማርኛ እና በእንግሊዝኛ)',
+          text: 'ሰብታይትሉ ከድምፁ ጋር በይበልጥ በትክክል ይገጥማል (በአማርኛ እና በእንግሊዝኛ)',
         },
         {
           emoji: '🎬',
@@ -121,7 +121,7 @@ export const T = {
         },
         {
           emoji: '🔍',
-          text: 'በካፕሽኑ ውስጥ ቃል መፈለግ (Search)',
+          text: 'በሰብታይትሉ ውስጥ ቃል መፈለግ (Search)',
         },
         {
           emoji: '✂️',
@@ -138,15 +138,15 @@ export const T = {
       ],
     },
     howItWorks: {
-      title: 'እንዴት እንደሚሰራ',
+      title: 'አጠቃቀም እና አጫጫን',
       steps: [
-        'Premiere Pro፣ After Effects ወይም የዊንዶውስ ፕሮግራሙን ይክፈቱ።',
-        'ቪዲዮዎን ያስገቡ ቋንቋና ሁነታ ይምረጡ።',
-        '"Generate" ይጫኑ እና ቃላቱን ያርሙ።',
-        'ወደ timeline ያስገቡ ወይም ፋይል (srt/mov/mp4) ያውጡ።',
+        'Premiere Pro እና After Effects ን ይዝጉ።',
+        'zip ፋይሉን አውርደው በይለፍ ቃል Amharicsubs ይክፈቱት።',
+        'AmharicSubs_Setup.exe ን ያስኬዱ።',
+        'በ Premiere Pro ወይም After Effects ውስጥ Window > Extensions > Amharic Subs ይክፈቱ። ለ CapCut ወይም DaVinci የ Amharic Subs ፕሮግራሙን በ Windows ይክፈቱ።',
       ],
       settingsTip: 'መስመር ላይ ለሚሰሩ ሁነታዎች የራስዎ ነፃ የ Gemini API key ያስፈልጋል።',
-      videoTitle: 'የአጠቃቀም መመሪያ',
+      videoTitle: 'የአጠቃቀም ቪዲዮ',
     },
     screenshots: {
       title: 'የፕሮግራሙ ገጽታዎች',
@@ -161,7 +161,7 @@ export const T = {
       ],
     },
     models: {
-      title: 'ቋንቋዎች እና ሁነታዎች (Languages & Modes)',
+      title: 'ቋንቋዎች እና ሁነታዎች',
       items: [
         {
           title: 'አማርኛ እና English',
@@ -185,7 +185,7 @@ export const T = {
       title: 'ዋጋ እና ላይሰንስ',
       price: '400 ብር',
       per: 'አንድ ጊዜ ክፍያ · ለአንድ ኮምፒውተር',
-      list: '3 ቀን በነፃ · ቴሌብር ወይም CBE · ሙሉ ፕለጊን እና ፕሮግራም · ነፃ update',
+      list: '3 ቀን በነፃ · ቴሌብር ወይም CBE',
       badge: '3 ቀን በነፃ ይሞክሩ',
       button: 'ላይሰንስ ግዛ (@AmharicSubsBot)',
       small: 'የድጋፍ ቦት፦ @AmharicSubsSupportBot · ቻናል፦ @Amharic_Sub',
@@ -202,12 +202,12 @@ export const T = {
       cbeLabel: 'ንግድ ባንክ (CBE)',
     },
     installHelp: {
-      title: 'እንዴት እንደሚጫኑ (How to Install)',
+      title: 'እንዴት እንደሚጫኑ',
       steps: [
         '1. Premiere Pro እና After Effects ን ይዝጉ።',
-        '2. zip ፋይሉን አውርደው በ ይለፍ ቃል Amharicsubs ይክፈቱት።',
+        '2. zip ፋይሉን አውርደው በይለፍ ቃል Amharicsubs ይክፈቱት።',
         '3. AmharicSubs_Setup.exe ን ያስኬዱ።',
-        '4. በ Premiere Pro ወይም After Effects ውስጥ Window > Extensions > Amharic Subs ይክፈቱ። ለ CapCut ወይም DaVinci የ Amharic Subs ፕሮግራሙን በ Windows ይክፈቱ። (አስቀድሞ ከተጫነ አዲሱን ከላይ ይጫኑት፤ ላይሰንሱ ይጠበቃል)',
+        '4. በ Premiere Pro ወይም After Effects ውስጥ Window > Extensions > Amharic Subs ይክፈቱ። ለ CapCut ወይም DaVinci የ Amharic Subs ፕሮግራሙን በ Windows ይክፈቱ።',
       ],
       img1Caption: '1️⃣ More info ን ይጫኑ',
       img2Caption: '2️⃣ Run anyway ን ይጫኑ',
@@ -234,12 +234,6 @@ export const T = {
         },
       ],
     },
-    credits: {
-      title: 'ምስጋና',
-      items: [
-        'ለ ሁሉም የቴክኖሎጂ ባለቤቶች እና ተጠቃሚዎች እናመሰግናለን።',
-      ],
-    },
     finalBand: {
       title: 'አሁንኑ v1.4.0 ያውርዱ',
       button: 'ZIP አውርድ (.zip)',
@@ -248,7 +242,6 @@ export const T = {
       buy: 'ላይሰንስ ግዛ',
       help: 'እገዛ',
       channel: 'Telegram ቻናል',
-      credits: 'ምስጋና',
       copy: '© 2026 Amharic Subs',
       privacy: 'Privacy Policy',
       terms: 'Terms & Conditions',
@@ -401,7 +394,7 @@ export const T = {
       title: 'Price & Links',
       price: '400 Birr',
       per: 'One payment, one computer · telebirr or CBE',
-      list: '3-day free trial · Full plugin & Windows app · Free updates',
+      list: '3-day free trial',
       badge: '3-day free trial',
       button: 'Buy a license',
       small: 'Support: @AmharicSubsSupportBot · Channel: @Amharic_Sub',
@@ -450,12 +443,6 @@ export const T = {
         },
       ],
     },
-    credits: {
-      title: 'Credits',
-      items: [
-        'Thanks to all model creators and users.',
-      ],
-    },
     finalBand: {
       title: 'Get Version 1.4.0 Today',
       button: 'Download (.zip)',
@@ -464,7 +451,6 @@ export const T = {
       buy: 'Buy a license',
       help: 'Support',
       channel: 'Telegram channel',
-      credits: 'Credits',
       copy: '© 2026 Amharic Subs',
       privacy: 'Privacy Policy',
       terms: 'Terms & Conditions',
@@ -473,4 +459,3 @@ export const T = {
       'Download started ✓ Open the file. Windows may show "Unknown publisher". Click More info, then Run anyway.',
   },
 };
-
